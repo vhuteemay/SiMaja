@@ -1,0 +1,2320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIMAJA-Majangkan EduConnect</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              300: '#7dd3fc',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 45%, #e0f2fe 100%);
+      color: #0f172a;
+    }
+    .fade-in {
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- HALAMAN AWAL: LOGIN & REGISTRASI ANGGOTA                              -->
+  <!-- ===================================================================== -->
+  <section id="auth-view" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-sky-200 via-sky-100 to-cyan-200 p-4 sm:p-6">
+    <div class="w-full max-w-4xl bg-white/95 backdrop-blur rounded-3xl shadow-2xl border-2 border-sky-300 overflow-hidden fade-in">
+      <!-- Header -->
+      <div class="px-6 py-4 bg-gradient-to-r from-sky-100 via-sky-50 to-cyan-100 border-b border-sky-200 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <img src="Dashboard Aplikasi SIMAJA.jpg" alt="SIMAJA-Majangkan EduConnect" class="simaja-brand-img w-12 h-12 rounded-2xl object-cover border-2 border-brand-600 shadow bg-sky-100" />
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-brand-700">SIMAJA-Majangkan EduConnect</p>
+            <h1 id="auth-school-title" class="font-display font-extrabold text-lg sm:text-xl text-sky-950">SIMAJA-Majangkan EduConnect</h1>
+          </div>
+        </div>
+        <div class="inline-flex rounded-xl bg-sky-200/80 p-1">
+          <button type="button" id="btn-mode-login" onclick="setAuthMode('login')" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-brand-600 text-white shadow-xs transition cursor-pointer">
+            LOGIN
+          </button>
+          <button type="button" id="btn-mode-register" onclick="setAuthMode('register')" class="px-4 py-1.5 rounded-lg text-xs font-bold text-sky-900 hover:bg-sky-100 transition cursor-pointer">
+            REGISTRASI
+          </button>
+        </div>
+      </div>
+
+      <!-- FORM LOGIN -->
+      <div id="auth-login-panel" class="p-6 sm:p-8">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-6 flex flex-col items-center justify-center p-4 rounded-2xl bg-sky-50 border border-sky-200">
+            <img src="Dashboard Aplikasi SIMAJA.jpg" alt="Dashboard Aplikasi SIMAJA-Majangkan EduConnect" class="simaja-brand-img w-full max-h-80 object-contain rounded-2xl" />
+            <p class="text-[11px] font-semibold text-sky-800 mt-2 text-center">Bersama Membangun Pendidikan di SDN 1 Majangkan</p>
+          </div>
+
+          <div class="md:col-span-6">
+            <h2 class="font-display font-bold text-lg text-sky-950 mb-1">Masuk ke SIMAJA-Majangkan EduConnect</h2>
+            <p class="text-xs text-slate-600 mb-5">Gunakan email yang didaftarkan sebagai username dan password login Anda.</p>
+
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+              <div>
+                <label for="login-email" class="block text-xs font-bold text-sky-950 mb-1">Email (Username)</label>
+                <input type="email" id="login-email" required placeholder="nama@email.com" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-300 bg-sky-50/40 text-sm focus:ring-2 focus:ring-brand-600 outline-none" />
+              </div>
+              <div>
+                <label for="login-password" class="block text-xs font-bold text-sky-950 mb-1">Password</label>
+                <input type="password" id="login-password" required placeholder="Masukkan password" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-300 bg-sky-50/40 text-sm focus:ring-2 focus:ring-brand-600 outline-none" />
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow transition cursor-pointer">
+                Masuk Aplikasi
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORM REGISTRASI -->
+      <div id="auth-register-panel" class="hidden p-6 sm:p-8">
+        <div class="flex flex-wrap items-center gap-4 mb-5 p-3.5 rounded-2xl bg-sky-50 border border-sky-200">
+          <img src="Dashboard Aplikasi SIMAJA.jpg" alt="SIMAJA-Majangkan EduConnect" class="simaja-brand-img w-16 h-16 rounded-xl object-contain bg-white border border-sky-200 p-1 shrink-0" />
+          <div>
+            <h2 class="font-display font-bold text-lg text-sky-950">Registrasi Anggota SIMAJA-Majangkan EduConnect</h2>
+            <p class="text-xs text-slate-600">Pilih kategori peran Anda dan unggah foto profil. Akun anggota akan menunggu konfirmasi Admin Satuan Pendidikan.</p>
+          </div>
+        </div>
+
+        <form id="register-form" onsubmit="handleRegister(event)" class="space-y-4">
+          <!-- Upload Foto Profil Registrasi -->
+          <div class="p-3.5 rounded-2xl bg-sky-50/80 border border-sky-200 flex flex-wrap items-center gap-4">
+            <img id="reg-photo-preview" src="" alt="Preview Foto Profil" class="hidden w-16 h-16 rounded-full object-cover border-2 border-brand-600" />
+            <div id="reg-photo-placeholder" class="w-16 h-16 rounded-full bg-sky-200 text-brand-700 flex items-center justify-center shrink-0">
+              <i data-lucide="user" class="w-7 h-7"></i>
+            </div>
+            <div class="flex-1 min-w-[200px]">
+              <label for="reg-photo-file" class="block text-xs font-bold text-sky-950 mb-1">Foto Profil (Opsional / Disarankan)</label>
+              <input type="file" id="reg-photo-file" accept="image/*" onchange="handleRegisterPhotoChange(event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-sky-200 file:text-brand-800 hover:file:bg-sky-300" />
+              <p class="text-[11px] text-slate-500 mt-1">Format JPG/PNG/WEBP, maks. 1.5 MB.</p>
+            </div>
+          </div>
+
+          <div>
+            <label for="reg-role" class="block text-xs font-bold text-sky-950 mb-1">Peran / Kategori Pendaftar</label>
+            <select id="reg-role" onchange="renderRoleFields()" class="w-full px-3.5 py-2.5 rounded-xl border border-brand-600 bg-sky-50 text-sm font-bold text-sky-950 focus:ring-2 focus:ring-brand-600 outline-none">
+              <option value="ORANG TUA/WALI">ORANG TUA/WALI</option>
+              <option value="GURU">GURU</option>
+              <option value="PENGAWAS">PENGAWAS</option>
+              <option value="UNSUR DINAS PENDIDIKAN">UNSUR DINAS PENDIDIKAN</option>
+            </select>
+          </div>
+
+          <div id="reg-dynamic-fields" class="space-y-4"></div>
+
+          <div class="pt-2 flex justify-end gap-3">
+            <button type="button" onclick="setAuthMode('login')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-sky-900 bg-sky-100 hover:bg-sky-200 transition cursor-pointer">
+              Kembali ke Login
+            </button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 shadow transition cursor-pointer">
+              Kirim Pendaftaran
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- HALAMAN UTAMA APLIKASI KOMUNITAS & ADMIN                              -->
+  <!-- ===================================================================== -->
+  <div id="app-view" class="hidden min-h-screen flex flex-col">
+    <!-- Top Navbar -->
+    <header class="bg-gradient-to-r from-sky-100 via-sky-50 to-cyan-100 border-b-2 border-brand-600 sticky top-0 z-30 shadow-xs">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <img src="Dashboard Aplikasi SIMAJA.jpg" alt="SIMAJA-Majangkan EduConnect" class="simaja-brand-img w-10 h-10 rounded-xl object-cover border border-brand-600 bg-white" />
+          <div>
+            <h1 id="nav-school-name" class="font-display font-extrabold text-sm sm:text-base text-sky-950">SIMAJA-Majangkan EduConnect</h1>
+            <div class="flex items-center gap-2">
+              <img id="nav-user-avatar" src="" alt="Avatar" class="hidden w-5 h-5 rounded-full object-cover border border-brand-600" />
+              <p id="nav-user-info" class="text-[11px] text-sky-800 font-medium">-</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Navigasi Utama -->
+        <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <button type="button" onclick="switchPage('komunitas')" id="nav-btn-komunitas" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-brand-600 text-white transition cursor-pointer">
+            KOMUNITAS
+          </button>
+          <button type="button" onclick="switchMediaTab('VIDEO')" id="nav-btn-video" class="px-3 py-1.5 rounded-xl text-xs font-bold text-sky-900 hover:bg-sky-200/70 underline decoration-2 underline-offset-4 transition cursor-pointer">
+            VIDEO
+          </button>
+          <button type="button" onclick="switchMediaTab('PHOTO/GAMBAR')" id="nav-btn-foto" class="px-3 py-1.5 rounded-xl text-xs font-bold text-sky-900 hover:bg-sky-200/70 underline decoration-2 underline-offset-4 transition cursor-pointer">
+            PHOTO/GAMBAR
+          </button>
+          <button type="button" onclick="switchMediaTab('DOKUMEN')" id="nav-btn-dokumen" class="px-3 py-1.5 rounded-xl text-xs font-bold text-sky-900 hover:bg-sky-200/70 underline decoration-2 underline-offset-4 transition cursor-pointer">
+            DOKUMEN
+          </button>
+          <button type="button" onclick="switchPage('admin')" id="nav-btn-admin" class="hidden px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-200 text-sky-950 border border-sky-400 hover:bg-sky-300 transition cursor-pointer">
+            HALAMAN ADMIN
+          </button>
+          <button type="button" onclick="switchPage('profil')" id="nav-btn-profil" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white/90 hover:bg-sky-100 text-sky-950 border border-sky-300 transition cursor-pointer">
+            Edit Profil
+          </button>
+          <button type="button" onclick="logoutUser()" class="px-3 py-1.5 rounded-xl text-xs font-bold text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 transition cursor-pointer">
+            Keluar
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- KONTEN HALAMAN KOMUNITAS / MEDIA (2 KOLOM: FEED/MEDIA + TRENDING) -->
+    <main id="page-komunitas" class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1">
+      <!-- Banner Ilustrasi SIMAJA-Majangkan EduConnect -->
+      <div class="mb-6 bg-white/90 rounded-2xl border border-sky-300 shadow-xs p-3 sm:p-4 flex flex-col sm:flex-row items-center gap-4">
+        <img src="Dashboard Aplikasi SIMAJA.jpg" alt="SIMAJA-Majangkan EduConnect" class="simaja-brand-img w-full sm:w-44 h-28 object-contain rounded-xl bg-sky-50 border border-sky-200 p-1 shrink-0" />
+        <div class="text-center sm:text-left space-y-1">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-brand-800 border border-sky-300">
+            SIMAJA-Majangkan EduConnect
+          </span>
+          <h2 id="banner-school-title" class="font-display font-extrabold text-base sm:text-lg text-sky-950">KOMUNITAS SD NEGERI 1 MAJANGKAN</h2>
+          <p class="text-xs text-slate-600">Ruang kolaborasi, informasi, dan berbagi dokumentasi pendidikan warga sekolah, orang tua/wali, pengawas, dan dinas pendidikan.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Kolom Kiri (8 Kolom): Feed Komunitas atau Galeri Media -->
+        <div class="lg:col-span-8 space-y-5">
+
+          <!-- Mode Linimasa Komunitas -->
+          <div id="feed-section" class="space-y-5">
+            <!-- Kotak Buat Status / Berita -->
+            <div class="bg-white/95 rounded-2xl border border-sky-300 shadow-xs p-5">
+              <div class="flex items-start gap-3.5">
+                <div id="composer-avatar-wrap" class="w-11 h-11 rounded-full bg-brand-700 text-white flex items-center justify-center shrink-0 overflow-hidden">
+                  <i data-lucide="user" class="w-5 h-5"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div id="composer-author-header" class="mb-2"></div>
+                  <form onsubmit="handleCreatePost(event)" class="space-y-3">
+                    <textarea id="post-content" rows="3" placeholder="Berita Apa Hari ini....." class="w-full p-3.5 rounded-2xl border-2 border-brand-600 bg-sky-50/40 text-sm text-slate-900 placeholder:italic placeholder:text-slate-400 focus:ring-2 focus:ring-brand-600 outline-none"></textarea>
+
+                    <!-- Input Lampiran Dinamis -->
+                    <div id="post-attachment-box" class="hidden p-3 rounded-xl bg-sky-50 border border-sky-200 space-y-2">
+                      <div class="flex items-center justify-between">
+                        <span id="post-attachment-label" class="text-xs font-bold text-sky-950">Lampiran</span>
+                        <button type="button" onclick="clearPostAttachment()" class="text-xs font-semibold text-red-600 hover:underline cursor-pointer">Batalkan Lampiran</button>
+                      </div>
+                      <input type="text" id="post-attachment-title" placeholder="Judul / Keterangan berkas (opsional)" class="w-full px-3 py-1.5 rounded-lg border border-sky-300 bg-white text-xs outline-none" />
+                      <input type="file" id="post-attachment-file" onchange="handleAttachmentFileChange(event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-sky-200 file:text-brand-800 hover:file:bg-sky-300" />
+                      <p id="post-attachment-preview-name" class="text-[11px] font-mono text-emerald-700"></p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                      <div class="flex flex-wrap items-center gap-3 text-xs font-bold text-sky-950">
+                        <button type="button" onclick="selectAttachmentType('PHOTO/GAMBAR')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-sky-100 transition cursor-pointer">
+                          <i data-lucide="camera" class="w-4 h-4 text-brand-600"></i>
+                          <span>Photo/Gambar</span>
+                        </button>
+                        <button type="button" onclick="selectAttachmentType('VIDEO')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-sky-100 transition cursor-pointer">
+                          <i data-lucide="clapperboard" class="w-4 h-4 text-brand-700"></i>
+                          <span>Video</span>
+                        </button>
+                        <button type="button" onclick="selectAttachmentType('DOKUMEN')" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-sky-100 transition cursor-pointer">
+                          <i data-lucide="file-spreadsheet" class="w-4 h-4 text-sky-700"></i>
+                          <span>Dokumen</span>
+                        </button>
+                      </div>
+
+                      <button type="submit" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-xs transition cursor-pointer">
+                        Posting
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <!-- Daftar Status / Berita Anggota -->
+            <div id="feed-list" class="space-y-4"></div>
+          </div>
+
+          <!-- Mode Galeri Media (VIDEO / PHOTO/GAMBAR / DOKUMEN) -->
+          <div id="media-section" class="hidden bg-white/95 rounded-2xl border border-sky-300 shadow-xs p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-sky-100">
+              <div>
+                <h2 id="media-section-title" class="font-display font-extrabold text-lg text-sky-950 uppercase">PHOTO/GAMBAR</h2>
+                <p id="media-section-subtitle" class="text-xs text-slate-600">Menampilkan semua media yang diupload User/Anggota</p>
+              </div>
+              <button type="button" onclick="switchPage('komunitas')" class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-xs font-bold text-sky-950 transition cursor-pointer">
+                &larr; Kembali ke Komunitas
+              </button>
+            </div>
+            <div id="media-items-list" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan (4 Kolom): Panel TRENDING + Submenu Gambar, Video, Dokumen -->
+        <aside class="lg:col-span-4 lg:border-l-2 lg:border-brand-600 lg:pl-6 space-y-4">
+          <div class="bg-white/95 rounded-2xl border border-sky-300 shadow-xs p-4 space-y-3.5">
+            <div class="flex items-center justify-between border-b border-sky-100 pb-2.5">
+              <h2 class="font-display font-extrabold text-xl tracking-wide text-sky-950">TRENDING</h2>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-brand-800 border border-sky-300">
+                Pilihan Admin Default
+              </span>
+            </div>
+
+            <!-- Submenu Pencarian Cepat File TRENDING -->
+            <div class="grid grid-cols-4 gap-1 bg-sky-100 p-1 rounded-xl text-[10px] font-bold">
+              <button type="button" id="tr-sub-ALL" onclick="setTrendingSubmenu('ALL')" class="py-1.5 px-1.5 rounded-lg bg-brand-600 text-white shadow-xs transition cursor-pointer">
+                Semua
+              </button>
+              <button type="button" id="tr-sub-PHOTO/GAMBAR" onclick="setTrendingSubmenu('PHOTO/GAMBAR')" class="py-1.5 px-1.5 rounded-lg text-sky-900 hover:bg-sky-200/70 transition cursor-pointer">
+                Gambar
+              </button>
+              <button type="button" id="tr-sub-VIDEO" onclick="setTrendingSubmenu('VIDEO')" class="py-1.5 px-1.5 rounded-lg text-sky-900 hover:bg-sky-200/70 transition cursor-pointer">
+                Video
+              </button>
+              <button type="button" id="tr-sub-DOKUMEN" onclick="setTrendingSubmenu('DOKUMEN')" class="py-1.5 px-1.5 rounded-lg text-sky-900 hover:bg-sky-200/70 transition cursor-pointer">
+                Dokumen
+              </button>
+            </div>
+
+            <div id="trending-list" class="space-y-3"></div>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- KONTEN HALAMAN ADMIN -->
+    <main id="page-admin" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
+      <div class="bg-white/95 rounded-2xl border border-sky-300 shadow-xs p-5 sm:p-6 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <img src="Dashboard Aplikasi SIMAJA.jpg" alt="SIMAJA-Majangkan EduConnect" class="simaja-brand-img w-14 h-14 rounded-xl object-contain bg-sky-50 border border-sky-200 p-1 shrink-0" />
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-brand-800 border border-sky-300 mb-1">
+              HALAMAN ADMIN &bull; SIMAJA-Majangkan EduConnect
+            </span>
+            <h2 class="font-display font-extrabold text-xl text-sky-950">APLIKASI KOMUNITAS SD NEGERI 1 MAJANGKAN</h2>
+            <p id="admin-role-desc" class="text-xs text-slate-600 mt-0.5"></p>
+          </div>
+        </div>
+        <button type="button" onclick="switchPage('komunitas')" class="px-4 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-xs font-bold text-sky-950 transition cursor-pointer">
+          Lihat Halaman Komunitas
+        </button>
+      </div>
+
+      <!-- Bagian Khusus Admin Default: Server SIMAJA, Tambah Admin Satuan Pendidikan & Kelola Data Siswa -->
+      <div id="admin-default-panels" class="hidden space-y-6">
+
+        <!-- SERVER SIMAJA-Majangkan EduConnect -->
+        <div class="bg-white/95 rounded-2xl border-2 border-brand-600 shadow-xs p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-sky-100 pb-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="font-display font-extrabold text-base text-sky-950">Server SIMAJA-Majangkan EduConnect</h3>
+                <span id="server-status-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-brand-800 border border-sky-300">
+                  MODE LOKAL OFFLINE
+                </span>
+              </div>
+              <p class="text-xs text-slate-600 mt-0.5">Kelola koneksi server pusat/endpoint atau paket data JSON SIMAJA seperti alur server Siaga Sekolah Barut.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono text-sky-900 bg-sky-50 px-3 py-1.5 rounded-xl border border-sky-200">
+              <span id="server-stats-summary">Pengguna: 0 | Siswa: 0 | Postingan: 0</span>
+            </div>
+          </div>
+
+          <form onsubmit="handleSaveServerConfig(event)" class="grid grid-cols-1 md:grid-cols-12 gap-3">
+            <div class="md:col-span-3">
+              <label for="srv-mode" class="block text-xs font-bold text-sky-950 mb-1">Mode Server</label>
+              <select id="srv-mode" onchange="toggleServerRemoteInputs()" class="w-full px-3 py-2 rounded-xl border border-sky-300 bg-sky-50/60 text-xs font-bold text-sky-950 outline-none focus:ring-2 focus:ring-brand-600">
+                <option value="LOCAL">Lokal / Browser + Paket JSON</option>
+                <option value="REMOTE">Endpoint Server Cloud / API</option>
+              </select>
+            </div>
+            <div class="md:col-span-5">
+              <label for="srv-endpoint" class="block text-xs font-bold text-sky-950 mb-1">URL Endpoint Server (Opsional / Mode Cloud)</label>
+              <input type="url" id="srv-endpoint" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-xl border border-sky-300 bg-white text-xs font-mono outline-none focus:ring-2 focus:ring-brand-600" />
+            </div>
+            <div class="md:col-span-4">
+              <label for="srv-token" class="block text-xs font-bold text-sky-950 mb-1">Token / API Key Server</label>
+              <input type="password" id="srv-token" placeholder="Masukkan token server (jika ada)" class="w-full px-3 py-2 rounded-xl border border-sky-300 bg-white text-xs font-mono outline-none focus:ring-2 focus:ring-brand-600" />
+            </div>
+
+            <div class="md:col-span-12 flex flex-wrap items-center justify-between gap-3 pt-1">
+              <p id="srv-last-sync" class="text-[11px] text-slate-600">Sinkronisasi terakhir: Belum ada</p>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="submit" class="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition cursor-pointer">
+                  Simpan Konfigurasi Server
+                </button>
+                <button type="button" onclick="testServerConnection()" class="px-3.5 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-950 border border-sky-300 text-xs font-bold transition cursor-pointer">
+                  Tes Koneksi
+                </button>
+                <button type="button" onclick="syncWithServerNow()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer">
+                  Sinkronkan Data Sekarang
+                </button>
+                <button type="button" onclick="exportServerSnapshotJson()" class="px-3.5 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-brand-800 border border-sky-300 text-xs font-bold transition cursor-pointer">
+                  Ekspor Snapshot JSON
+                </button>
+                <label class="px-3.5 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-brand-800 border border-sky-300 text-xs font-bold cursor-pointer">
+                  Impor Snapshot JSON
+                  <input type="file" accept=".json" class="hidden" onchange="importServerSnapshotJson(event)" />
+                </label>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Tambah Admin Satuan Pendidikan dari GURU Terdaftar -->
+          <div class="lg:col-span-5 bg-white/95 rounded-2xl border border-sky-300 shadow-xs p-5 space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-base text-sky-950">Tambah Admin Satuan Pendidikan</h3>
+              <p class="text-xs text-slate-600">Dipilih dari daftar GURU yang telah registrasi.</p>
+            </div>
+            <form onsubmit="handlePromoteGuruToAdmin(event)" class="space-y-3">
+              <div>
+                <label for="select-guru-admin" class="block text-xs font-bold text-sky-950 mb-1">Pilih Guru Terdaftar</label>
+                <select id="select-guru-admin" required class="w-full px-3 py-2.5 rounded-xl border border-sky-300 bg-sky-50/50 text-xs font-semibold outline-none focus:ring-2 focus:ring-brand-600">
+                  <option value="">-- Pilih Guru --</option>
+                </select>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition cursor-pointer">
+                Jadikan Admin Satuan Pendidikan
+              </button>
+            </form>
+
+            <div class="pt-3 border-t border-sky-100 space-y-2">
+              <p class="text-[11px] font-bold uppercase text-sky-800">Daftar Admin Satuan Pendidikan Aktif</p>
+              <div id="school-admins-list" class="space-y-2 text-xs"></div>
+            </div>
+          </div>
+
+          <!-- Kelola Data Siswa -->
+          <div class="lg:col-span-7 bg-white/95 rounded-2xl border border-sky-300 shadow-xs p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="font-display font-bold text-base text-sky-950">Data Satuan Pendidikan — Data Siswa</h3>
+                <p class="text-xs text-slate-600">NISN siswa pada database ini digunakan pada form registrasi Orang Tua/Wali.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="exportStudentsCsv()" class="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition cursor-pointer">
+                  Export CSV Siswa
+                </button>
+                <label class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-brand-800 border border-sky-300 text-xs font-bold cursor-pointer">
+                  Import CSV Siswa
+                  <input type="file" accept=".csv" class="hidden" onchange="importStudentsCsv(event)" />
+                </label>
+              </div>
+            </div>
+
+            <form onsubmit="handleSaveStudent(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 p-3.5 rounded-2xl bg-sky-50 border border-sky-200">
+              <input type="hidden" id="edit-student-original-nisn" />
+              <div class="sm:col-span-3">
+                <input type="text" id="student-nisn" required placeholder="NISN (10 digit)" class="w-full px-3 py-2 rounded-xl border border-sky-300 bg-white text-xs font-mono outline-none" />
+              </div>
+              <div class="sm:col-span-4">
+                <input type="text" id="student-nama" required placeholder="Nama Lengkap Siswa" class="w-full px-3 py-2 rounded-xl border border-sky-300 bg-white text-xs outline-none" />
+              </div>
+              <div class="sm:col-span-2">
+                <select id="student-jk" required class="w-full px-2.5 py-2 rounded-xl border border-sky-300 bg-white text-xs font-semibold outline-none">
+                  <option value="L">L</option>
+                  <option value="P">P</option>
+                </select>
+              </div>
+              <div class="sm:col-span-1">
+                <input type="text" id="student-kelas" required placeholder="Kelas" class="w-full px-2.5 py-2 rounded-xl border border-sky-300 bg-white text-xs outline-none" />
+              </div>
+              <div class="sm:col-span-2 flex gap-1">
+                <button type="submit" id="btn-save-student" class="flex-1 py-2 px-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition cursor-pointer">
+                  Simpan
+                </button>
+                <button type="button" onclick="resetStudentForm()" title="Reset" class="py-2 px-2 rounded-xl bg-sky-200 hover:bg-sky-300 text-sky-950 text-xs font-bold cursor-pointer">
+                  &times;
+                </button>
+              </div>
+            </form>
+
+            <div class="overflow-x-auto max-h-80 overflow-y-auto border border-sky-200 rounded-xl">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead class="bg-sky-100 border-b border-sky-200 text-[11px] font-bold text-sky-950 uppercase">
+                  <tr>
+                    <th class="py-2.5 px-3">NISN</th>
+                    <th class="py-2.5 px-3">Nama Siswa</th>
+                    <th class="py-2.5 px-3">L/P</th>
+                    <th class="py-2.5 px-3">Kelas</th>
+                    <th class="py-2.5 px-3 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-students-tbody" class="divide-y divide-sky-100 bg-white"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bagian Konfirmasi Penerimaan Anggota & Profil Satuan Pendidikan -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white/95 rounded-2xl border border-sky-300 shadow-xs p-5 space-y-4">
+          <div>
+            <h3 class="font-display font-bold text-base text-sky-950">Konfirmasi Penerimaan Anggota (Form Registrasi)</h3>
+            <p class="text-xs text-slate-600">Setujui atau tolak pendaftaran anggota Orang Tua/Wali, Guru, Pengawas, dan Unsur Dinas Pendidikan.</p>
+          </div>
+          <div id="registrations-list" class="space-y-3"></div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white/95 rounded-2xl border border-sky-300 shadow-xs p-5 space-y-4">
+          <div>
+            <h3 class="font-display font-bold text-base text-sky-950">Profil Satuan Pendidikan</h3>
+            <p class="text-xs text-slate-600">Kelola identitas satuan pendidikan yang tampil pada aplikasi komunitas.</p>
+          </div>
+          <form onsubmit="handleSaveSchoolProfile(event)" class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-sky-950 mb-1">Nama Satuan Pendidikan</label>
+              <input type="text" id="prof-nama-sekolah" required class="w-full px-3 py-2 rounded-xl border border-sky-300 bg-sky-50/40 text-xs font-semibold outline-none focus:ring-2 focus:ring-brand-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-sky-950 mb-1">NPSN</label>
+              <input type="text" id="prof-npsn" class="w-full px-3 py-2 rounded-xl border border-sky-300 bg-sky-50/40 text-xs font-mono outline-none focus:ring-2 focus:ring-brand-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-sky-950 mb-1">Alamat Satuan Pendidikan</label>
+              <textarea id="prof-alamat" rows="2" class="w-full px-3 py-2 rounded-xl border border-sky-300 bg-sky-50/40 text-xs outline-none focus:ring-2 focus:ring-brand-600"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-sky-950 mb-1">Kepala Satuan Pendidikan</label>
+              <input type="text" id="prof-kepsek" class="w-full px-3 py-2 rounded-xl border border-sky-300 bg-sky-50/40 text-xs outline-none focus:ring-2 focus:ring-brand-600" />
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition cursor-pointer">
+              Simpan Profil Satuan Pendidikan
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- HALAMAN EDIT PROFIL (SEMUA USER / ANGGOTA LOGIN)                      -->
+    <!-- ===================================================================== -->
+    <main id="page-profil" class="hidden max-w-3xl w-full mx-auto px-4 sm:px-6 py-6 flex-1">
+      <div class="bg-white/95 rounded-2xl border border-sky-300 shadow-xs p-6 space-y-5">
+        <div class="flex items-center justify-between gap-3 border-b border-sky-100 pb-4">
+          <div>
+            <h2 class="font-display font-extrabold text-xl text-sky-950">Edit Profil Akun</h2>
+            <p class="text-xs text-slate-600">Perbarui foto profil, nama, data peran, atau password login Anda.</p>
+          </div>
+          <button type="button" onclick="switchPage('komunitas')" class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-xs font-bold text-sky-950 transition cursor-pointer">
+            &larr; Kembali
+          </button>
+        </div>
+
+        <form onsubmit="handleUpdateUserProfile(event)" class="space-y-4">
+          <div class="flex flex-wrap items-center gap-4 p-4 rounded-2xl bg-sky-50 border border-sky-200">
+            <img id="edit-prof-avatar-preview" src="" alt="Foto Profil" class="hidden w-20 h-20 rounded-full object-cover border-2 border-brand-600" />
+            <div id="edit-prof-avatar-placeholder" class="w-20 h-20 rounded-full bg-sky-200 text-brand-700 flex items-center justify-center shrink-0">
+              <i data-lucide="user" class="w-8 h-8"></i>
+            </div>
+            <div class="flex-1 min-w-[200px] space-y-1.5">
+              <label class="block text-xs font-bold text-sky-950">Ganti Foto Profil</label>
+              <input type="file" id="edit-prof-photo-file" accept="image/*" onchange="handleEditProfilePhotoChange(event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-sky-200 file:text-brand-800 hover:file:bg-sky-300" />
+              <button type="button" onclick="clearEditProfilePhoto()" class="text-[11px] font-semibold text-red-600 hover:underline cursor-pointer">Hapus Foto Profil</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-sky-950 mb-1">Nama Lengkap</label>
+              <input type="text" id="edit-prof-nama" required class="w-full px-3.5 py-2.5 rounded-xl border border-sky-300 text-sm outline-none focus:ring-2 focus:ring-brand-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-sky-950 mb-1">Email Login</label>
+              <input type="email" id="edit-prof-email" disabled class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 bg-sky-50 text-sm text-slate-600 cursor-not-allowed" />
+            </div>
+          </div>
+
+          <div id="edit-prof-role-extra" class="space-y-3"></div>
+
+          <div>
+            <label class="block text-xs font-bold text-sky-950 mb-1">Password Baru (Kosongkan jika tidak diganti)</label>
+            <input type="password" id="edit-prof-password" placeholder="Masukkan password baru" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-300 text-sm outline-none focus:ring-2 focus:ring-brand-600" />
+          </div>
+
+          <div class="pt-2 flex justify-end">
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow transition cursor-pointer">
+              Simpan Perubahan Profil
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL UBAH PASSWORD ANGGOTA OLEH ADMIN DEFAULT -->
+  <div id="modal-change-password" class="hidden fixed inset-0 z-50 bg-sky-950/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border-2 border-sky-300 shadow-2xl max-w-sm w-full p-5 space-y-4 fade-in">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-base text-sky-950">Ubah Password Anggota</h3>
+        <button type="button" onclick="closeChangePasswordModal()" class="text-slate-400 hover:text-slate-700 text-lg font-bold cursor-pointer">&times;</button>
+      </div>
+      <p id="modal-cp-member-name" class="text-xs text-slate-600"></p>
+      <form onsubmit="handleAdminChangeMemberPassword(event)" class="space-y-3">
+        <input type="hidden" id="modal-cp-user-id" />
+        <div>
+          <label class="block text-xs font-bold text-sky-950 mb-1">Password Baru</label>
+          <input type="password" id="modal-cp-new-password" required minlength="6" placeholder="Minimal 6 karakter" class="w-full px-3 py-2 rounded-xl border border-sky-300 text-xs outline-none focus:ring-2 focus:ring-brand-600" />
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeChangePasswordModal()" class="px-3.5 py-2 rounded-xl bg-sky-100 text-xs font-bold text-sky-950 cursor-pointer">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold cursor-pointer">Simpan Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const APP_NAME = 'SIMAJA-Majangkan EduConnect';
+    const SIMAJA_DASHBOARD_IMAGE = 'Dashboard Aplikasi SIMAJA.jpg';
+
+    const KEYS = {
+      USERS: 'simaja_educonnect_users_v1',
+      STUDENTS: 'simaja_educonnect_students_v1',
+      POSTS: 'simaja_educonnect_posts_v1',
+      PROFILE: 'simaja_educonnect_profile_v1',
+      SERVER: 'simaja_educonnect_server_v1',
+      SESSION: 'simaja_educonnect_session_v1'
+    };
+
+    const DEFAULT_SERVER = {
+      mode: 'LOCAL',
+      endpoint: '',
+      token: '',
+      lastSync: ''
+    };
+
+    const DEFAULT_PROFILE = {
+      namaSekolah: 'SD NEGERI 1 MAJANGKAN',
+      npsn: '30201645',
+      alamat: 'Desa Majangkan, Kec. Gunung Timang, Kab. Barito Utara',
+      kepsek: 'Siti Wahidah, S.Pd'
+    };
+
+    const DEFAULT_STUDENTS = [
+      { nisn: '3195525318', nama: 'Asda Isa Marayaka', jk: 'L', kelas: 'Kelas 1' },
+      { nisn: '3196005764', nama: 'Barnabas Al Vero', jk: 'L', kelas: 'Kelas 1' },
+      { nisn: '3203585313', nama: 'Devanie Kunoka', jk: 'P', kelas: 'Kelas 1' },
+      { nisn: '3186914795', nama: 'Choky Wansyah', jk: 'L', kelas: 'Kelas 2' },
+      { nisn: '3187308466', nama: 'Fauzia Nayla Putri', jk: 'P', kelas: 'Kelas 3' },
+      { nisn: '3161714590', nama: 'Ahmad Rojali', jk: 'L', kelas: 'Kelas 4' },
+      { nisn: '3151130840', nama: 'Andreas Sepri Pratama', jk: 'L', kelas: 'Kelas 5' },
+      { nisn: '0141177018', nama: 'Jason Millen Alparo', jk: 'L', kelas: 'Kelas 6' }
+    ];
+
+    const DEFAULT_ADMIN_USER = {
+      id: 'admin-default',
+      role: 'ADMIN_DEFAULT',
+      nama: 'Admin Default Komunitas',
+      email: 'vhuteemay@gmail.com',
+      password: 'Admin12345',
+      photoUrl: '',
+      status: 'APPROVED'
+    };
+
+    let state = {
+      users: [],
+      students: [],
+      posts: [],
+      profile: { ...DEFAULT_PROFILE },
+      server: { ...DEFAULT_SERVER },
+      session: null
+    };
+
+    let regPhotoDataUrl = '';
+    let editProfPhotoDataUrl = '';
+    let activeTrendingSubmenu = 'ALL';
+
+    let draftAttachment = {
+      type: null,
+      title: '',
+      fileName: '',
+      dataUrl: ''
+    };
+
+    let activeMediaType = 'PHOTO/GAMBAR';
+
+    function normalizeJk(val) {
+      const clean = String(val || '').trim().toUpperCase();
+      if (clean === 'P' || clean === 'PEREMPUAN' || clean === 'WANITA') return 'P';
+      return 'L';
+    }
+
+    function applyBrandAssets() {
+      document.title = APP_NAME;
+      document.querySelectorAll('.simaja-brand-img').forEach(img => {
+        img.src = SIMAJA_DASHBOARD_IMAGE;
+      });
+    }
+
+    function showToast(msg, type = 'info') {
+      const wrap = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-red-600 text-white',
+        warning: 'bg-amber-500 text-white',
+        info: 'bg-brand-700 text-white'
+      };
+      const el = document.createElement('div');
+      el.className = `px-4 py-3 rounded-xl shadow-lg text-xs font-semibold fade-in ${colors[type] || colors.info}`;
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 250);
+      }, 3200);
+    }
+
+    function loadState() {
+      const savedUsers = JSON.parse(localStorage.getItem(KEYS.USERS) || 'null');
+      const savedStudents = JSON.parse(localStorage.getItem(KEYS.STUDENTS) || 'null');
+      const savedPosts = JSON.parse(localStorage.getItem(KEYS.POSTS) || 'null');
+      const savedProfile = JSON.parse(localStorage.getItem(KEYS.PROFILE) || 'null');
+      const savedServer = JSON.parse(localStorage.getItem(KEYS.SERVER) || 'null');
+      const savedSession = JSON.parse(localStorage.getItem(KEYS.SESSION) || 'null');
+
+      state.users = Array.isArray(savedUsers) && savedUsers.length > 0 ? savedUsers : [DEFAULT_ADMIN_USER];
+      if (!state.users.some(u => u.email.toLowerCase() === DEFAULT_ADMIN_USER.email)) {
+        state.users.unshift(DEFAULT_ADMIN_USER);
+      }
+
+      const rawStudents = Array.isArray(savedStudents) && savedStudents.length > 0 ? savedStudents : [...DEFAULT_STUDENTS];
+      state.students = rawStudents.map(s => ({
+        nisn: String(s.nisn || '').trim(),
+        nama: String(s.nama || '').trim(),
+        jk: normalizeJk(s.jk || s.jenisKelamin),
+        kelas: String(s.kelas || 'Kelas 1').trim()
+      }));
+
+      state.profile = savedProfile ? { ...DEFAULT_PROFILE, ...savedProfile } : { ...DEFAULT_PROFILE };
+      state.server = savedServer ? { ...DEFAULT_SERVER, ...savedServer } : { ...DEFAULT_SERVER };
+      state.posts = Array.isArray(savedPosts) ? savedPosts : [];
+      state.session = savedSession || null;
+      saveState();
+    }
+
+    function saveState() {
+      localStorage.setItem(KEYS.USERS, JSON.stringify(state.users));
+      localStorage.setItem(KEYS.STUDENTS, JSON.stringify(state.students));
+      localStorage.setItem(KEYS.POSTS, JSON.stringify(state.posts));
+      localStorage.setItem(KEYS.PROFILE, JSON.stringify(state.profile));
+      localStorage.setItem(KEYS.SERVER, JSON.stringify(state.server));
+      if (state.session) {
+        localStorage.setItem(KEYS.SESSION, JSON.stringify(state.session));
+      } else {
+        localStorage.removeItem(KEYS.SESSION);
+      }
+      applySchoolTitles();
+    }
+
+    function applySchoolTitles() {
+      const upper = (state.profile.namaSekolah || DEFAULT_PROFILE.namaSekolah).toUpperCase();
+      const authTitle = document.getElementById('auth-school-title');
+      const navTitle = document.getElementById('nav-school-name');
+      const bannerTitle = document.getElementById('banner-school-title');
+      if (authTitle) authTitle.textContent = APP_NAME;
+      if (navTitle) navTitle.textContent = APP_NAME;
+      if (bannerTitle) bannerTitle.textContent = `KOMUNITAS ${upper}`;
+    }
+
+    // =====================================================================
+    // SERVER SIMAJA-Majangkan EduConnect (ADMIN DEFAULT)
+    // =====================================================================
+    function renderServerPanel() {
+      const modeEl = document.getElementById('srv-mode');
+      const endEl = document.getElementById('srv-endpoint');
+      const tokEl = document.getElementById('srv-token');
+      const syncEl = document.getElementById('srv-last-sync');
+      const badgeEl = document.getElementById('server-status-badge');
+      const statsEl = document.getElementById('server-stats-summary');
+
+      if (!modeEl) return;
+
+      modeEl.value = state.server.mode || 'LOCAL';
+      endEl.value = state.server.endpoint || '';
+      tokEl.value = state.server.token || '';
+      syncEl.textContent = state.server.lastSync
+        ? `Sinkronisasi terakhir: ${state.server.lastSync}`
+        : 'Sinkronisasi terakhir: Belum ada';
+
+      const isRemote = state.server.mode === 'REMOTE' && Boolean((state.server.endpoint || '').trim());
+      badgeEl.textContent = isRemote ? 'ENDPOINT SERVER AKTIF' : 'MODE LOKAL OFFLINE';
+      badgeEl.className = isRemote
+        ? 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300'
+        : 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-brand-800 border border-sky-300';
+
+      statsEl.textContent = `Pengguna: ${state.users.length} | Siswa: ${state.students.length} | Postingan: ${state.posts.length}`;
+      toggleServerRemoteInputs();
+    }
+
+    function toggleServerRemoteInputs() {
+      const mode = document.getElementById('srv-mode')?.value || 'LOCAL';
+      const endEl = document.getElementById('srv-endpoint');
+      const tokEl = document.getElementById('srv-token');
+      if (!endEl || !tokEl) return;
+      const isRemote = mode === 'REMOTE';
+      endEl.disabled = !isRemote;
+      tokEl.disabled = !isRemote;
+      endEl.classList.toggle('bg-slate-100', !isRemote);
+      tokEl.classList.toggle('bg-slate-100', !isRemote);
+    }
+
+    function handleSaveServerConfig(e) {
+      e.preventDefault();
+      if (state.session?.role !== 'ADMIN_DEFAULT') return;
+
+      const mode = document.getElementById('srv-mode').value;
+      const endpoint = document.getElementById('srv-endpoint').value.trim();
+      const token = document.getElementById('srv-token').value.trim();
+
+      if (mode === 'REMOTE' && !endpoint) {
+        showToast('Isi URL Endpoint Server untuk Mode Endpoint Server Cloud / API.', 'warning');
+        return;
+      }
+
+      state.server = {
+        ...state.server,
+        mode,
+        endpoint,
+        token
+      };
+      saveState();
+      renderServerPanel();
+      showToast('Konfigurasi Server SIMAJA berhasil disimpan.', 'success');
+    }
+
+    async function testServerConnection() {
+      if (state.session?.role !== 'ADMIN_DEFAULT') return;
+      if (state.server.mode !== 'REMOTE' || !state.server.endpoint) {
+        showToast('Server Lokal SIMAJA aktif dan siap digunakan.', 'info');
+        return;
+      }
+
+      try {
+        const res = await fetch(state.server.endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'PING',
+            token: state.server.token || '',
+            app: APP_NAME,
+            timestamp: new Date().toISOString()
+          })
+        });
+        const data = await res.json().catch(() => null);
+        if (res.ok && (!data || data.ok !== false)) {
+          showToast('Koneksi ke Endpoint Server SIMAJA berhasil!', 'success');
+        } else {
+          showToast((data && data.error) || `Endpoint merespons status ${res.status}.`, 'warning');
+        }
+      } catch (err) {
+        showToast('Endpoint belum dapat dijangkau. Periksa akses Web App (Anyone) & koneksi internet.', 'warning');
+      }
+    }
+
+    async function syncWithServerNow() {
+      if (state.session?.role !== 'ADMIN_DEFAULT') return;
+      const nowLabel = new Date().toLocaleString('id-ID');
+
+      if (state.server.mode === 'REMOTE' && state.server.endpoint) {
+        try {
+          const payload = {
+            action: 'SYNC',
+            token: state.server.token || '',
+            app: APP_NAME,
+            syncedAt: new Date().toISOString(),
+            data: {
+              users: state.users,
+              students: state.students,
+              posts: state.posts,
+              profile: state.profile
+            }
+          };
+          const res = await fetch(state.server.endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          const json = await res.json().catch(() => null);
+          if (res.ok && json && json.ok !== false) {
+            if (json.data) {
+              if (Array.isArray(json.data.users) && json.data.users.length) state.users = json.data.users;
+              if (Array.isArray(json.data.students)) state.students = json.data.students;
+              if (Array.isArray(json.data.posts)) state.posts = json.data.posts;
+              if (json.data.profile) state.profile = { ...DEFAULT_PROFILE, ...json.data.profile };
+            }
+            state.server.lastSync = `${nowLabel} (Cloud)`;
+            saveState();
+            renderAdminPage();
+            showToast('Sinkronisasi data dengan Server Cloud berhasil!', 'success');
+            return;
+          }
+          showToast((json && json.error) || 'Sinkronisasi server gagal diproses.', 'warning');
+          return;
+        } catch (err) {
+          showToast('Endpoint belum dapat dijangkau. Data tetap aman di penyimpanan lokal.', 'warning');
+          return;
+        }
+      }
+
+      state.server.lastSync = `${nowLabel} (Lokal)`;
+      saveState();
+      renderServerPanel();
+      showToast('Data server lokal SIMAJA telah diperbarui dan disimpan.', 'success');
+    }
+
+    function sendLoginLogToCloud(user) {
+      if (state.server.mode === 'REMOTE' && state.server.endpoint) {
+        fetch(state.server.endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'LOGIN_LOG',
+            token: state.server.token || '',
+            log: {
+              id: 'log-' + Date.now(),
+              userId: user.id,
+              nama: user.nama,
+              email: user.email,
+              role: user.role,
+              loginAt: new Date().toISOString(),
+              status: 'SUCCESS'
+            }
+          })
+        }).catch(() => {});
+      }
+    }
+
+    function exportServerSnapshotJson() {
+      if (state.session?.role !== 'ADMIN_DEFAULT') return;
+      const snapshot = {
+        app: APP_NAME,
+        exportedAt: new Date().toISOString(),
+        users: state.users,
+        students: state.students,
+        posts: state.posts,
+        profile: state.profile
+      };
+      const blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `server-simaja-snapshot-${Date.now()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Snapshot JSON Server SIMAJA berhasil diekspor.', 'success');
+    }
+
+    function importServerSnapshotJson(e) {
+      if (state.session?.role !== 'ADMIN_DEFAULT') return;
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (Array.isArray(parsed.users) && parsed.users.length) {
+            state.users = parsed.users;
+            if (!state.users.some(u => u.email.toLowerCase() === DEFAULT_ADMIN_USER.email)) {
+              state.users.unshift(DEFAULT_ADMIN_USER);
+            }
+          }
+          if (Array.isArray(parsed.students)) {
+            state.students = parsed.students.map(s => ({
+              nisn: String(s.nisn || '').trim(),
+              nama: String(s.nama || '').trim(),
+              jk: normalizeJk(s.jk || s.jenisKelamin),
+              kelas: String(s.kelas || 'Kelas 1').trim()
+            }));
+          }
+          if (Array.isArray(parsed.posts)) {
+            state.posts = parsed.posts;
+          }
+          if (parsed.profile) {
+            state.profile = { ...DEFAULT_PROFILE, ...parsed.profile };
+          }
+          state.server.lastSync = `${new Date().toLocaleString('id-ID')} (Impor JSON)`;
+          saveState();
+          renderAdminPage();
+          showToast('Snapshot JSON berhasil diimpor ke Server SIMAJA!', 'success');
+        } catch (err) {
+          showToast('File JSON tidak valid.', 'error');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    // =====================================================================
+    // AUTH & REGISTRASI + FOTO PROFIL
+    // =====================================================================
+    function setAuthMode(mode) {
+      const isLogin = mode === 'login';
+      document.getElementById('auth-login-panel').classList.toggle('hidden', !isLogin);
+      document.getElementById('auth-register-panel').classList.toggle('hidden', isLogin);
+
+      document.getElementById('btn-mode-login').className = isLogin
+        ? 'px-4 py-1.5 rounded-lg text-xs font-bold bg-brand-600 text-white shadow-xs transition cursor-pointer'
+        : 'px-4 py-1.5 rounded-lg text-xs font-bold text-sky-900 hover:bg-sky-100 transition cursor-pointer';
+
+      document.getElementById('btn-mode-register').className = !isLogin
+        ? 'px-4 py-1.5 rounded-lg text-xs font-bold bg-brand-600 text-white shadow-xs transition cursor-pointer'
+        : 'px-4 py-1.5 rounded-lg text-xs font-bold text-sky-900 hover:bg-sky-100 transition cursor-pointer';
+
+      if (!isLogin) {
+        renderRoleFields();
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    function handleRegisterPhotoChange(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (file.size > 1.5 * 1024 * 1024) {
+        showToast('Ukuran foto profil maksimal 1.5 MB.', 'warning');
+        e.target.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        regPhotoDataUrl = reader.result;
+        const img = document.getElementById('reg-photo-preview');
+        const ph = document.getElementById('reg-photo-placeholder');
+        img.src = regPhotoDataUrl;
+        img.classList.remove('hidden');
+        ph.classList.add('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderRoleFields() {
+      const role = document.getElementById('reg-role').value;
+      const box = document.getElementById('reg-dynamic-fields');
+
+      if (role === 'ORANG TUA/WALI') {
+        box.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-sky-950 mb-1">Nama Orang Tua/Wali</label>
+              <input type="text" id="reg-nama" required placeholder="Nama lengkap" class="w-full px-3.5 py-2 rounded-xl border border-sky-300 text-xs outline-none focus:ring-2 focus:ring-brand-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-sky-950 mb-1">Email (boleh pakai gmail)</label>
+              <input type="email" id="reg-email" required placeholder="nama@gmail.com" class="w-full px-3.5 py-2 rounded-xl border border-sky-300 text-xs outline-none focus:ring-2 focus:ring-brand-600" />
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <p class="text-xs font-bold text-sky-950">Data Siswa (Wajib Pilih Berdasarkan NISN)</p>
+                <p class="text-[11px] text-slate-600">Pilih NISN siswa yang ada di database, tentukan hubungan, atau tambah anak lainnya.</p>
+              </div>
+              <button type="button" onclick="addParentChildRow()" class="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition cursor-pointer">
+                + Tambah Siswa
+              </button>
+            </div>
+            <div id="parent-children-container" class="space-y-2.5"></div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-sky-950 mb-1">Password Login</label>
+            <input type="password" id="reg-password" required minlength="6" placeholder="Buat password login" class="w-full px-3.5 py-2 rounded-xl border border-sky-300 text-xs outline-none focus:ring-2 focus:ring-brand-600" />
+          </div>
+        `;
+        addParentChildRow();
+        return;
+      }
+
+      if (role === 'GURU') {
+        box.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-sky-950 mb-1">Nama Guru</label>
+              <input type="text" id="reg-nama" required placeholder="Nama lengkap & gelar" class="w-full px-3.5 py-2 rounded-xl border border-sky-300 text-xs outline-none focus:ring-2 focus:ring-brand-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-sky-950 mb-1">NIP</label>
+              <input type="text" id="reg-nip" required placeholder="Nomor Induk Pegawai" class="w-full px-3.5 py-2 rounded-xl border border-sky-300 text-xs font-mono outline-none focus:ring-2 focus:ring-brand-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-sky-950 mb-1">Pangkat/Gol. Ruang</label>
+              <input type="text" id="reg-pangkat" required placeholder="Contoh: Penata Muda Tk. I / III.b" class="w-full px-3.5 py-2 rounded-xl border border-sky-300 text-xs outline-none focus:ring-2 focus:ring-brand-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-sky-950 mb-1">Email (belajar.id)</label>
+              <input type="email" id="reg-email" required pattern=".+@belajar\\.id$" title="Gunakan email @belajar.id" placeholder="nama@sd.belajar.id" class="w-full px-3.5 py-2 rounded-xl border border-sky-300 text-xs outline-none focus:ring-2 focus:ring-brand-600" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-sky-950 mb-1">Password Login</label>
+            <input type="password" id="reg-password" required minlength="6" placeholder="Buat password login" class="w-full px-3.5 py-2 rounded-xl border border-sky-300 text-xs outline-none focus:ring-2 focus:ring-brand-600" />
+          </div>
+        `;
+        return;
+      }
+
+      if (role === 'PENGAWAS') {
+        box.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-sky-950 mb-1">Nama Pengawas</label>
+              <input type="text" id="reg-nama" required placeholder="Nama lengkap" class="w-full px-3.5 py-2 rounded-xl border border-sky-300 text-xs outline-none focus:ring-2 focus:ring-brand-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-sky-950 mb-1">NIP</label>
+              <input type="text" id="reg-nip" required placeholder="NIP Pengawas" class="w-full px-3.5 py-2 rounded-xl border border-sky-300 text-xs font-mono outline-none focus:ring-2 focus:ring-brand-600" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-sky-950 mb-1">Email (boleh email gmail)</label>
+              <input type="email" id="reg-email" required placeholder="pengawas@gmail.com" class="w-full px-3.5 py-2 rounded-xl border border-sky-300 text-xs outline-none focus:ring-2 focus:ring-brand-600" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-sky-950 mb-1">Password Login</label>
+            <input type="password" id="reg-password" required minlength="6" placeholder="Buat password login" class="w-full px-3.5 py-2 rounded-xl border border-sky-300 text-xs outline-none focus:ring-2 focus:ring-brand-600" />
+          </div>
+        `;
+        return;
+      }
+
+      box.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-sky-950 mb-1">Nama</label>
+            <input type="text" id="reg-nama" required placeholder="Nama lengkap" class="w-full px-3.5 py-2 rounded-xl border border-sky-300 text-xs outline-none focus:ring-2 focus:ring-brand-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-sky-950 mb-1">NIP (jika ada)</label>
+            <input type="text" id="reg-nip" placeholder="Opsional jika tidak ada" class="w-full px-3.5 py-2 rounded-xl border border-sky-300 text-xs font-mono outline-none focus:ring-2 focus:ring-brand-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-sky-950 mb-1">Jabatan</label>
+            <input type="text" id="reg-jabatan" required placeholder="Jabatan pada Dinas Pendidikan" class="w-full px-3.5 py-2 rounded-xl border border-sky-300 text-xs outline-none focus:ring-2 focus:ring-brand-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-sky-950 mb-1">Email (boleh gmail)</label>
+            <input type="email" id="reg-email" required placeholder="dinas@gmail.com" class="w-full px-3.5 py-2 rounded-xl border border-sky-300 text-xs outline-none focus:ring-2 focus:ring-brand-600" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-sky-950 mb-1">Password</label>
+          <input type="password" id="reg-password" required minlength="6" placeholder="Buat password login" class="w-full px-3.5 py-2 rounded-xl border border-sky-300 text-xs outline-none focus:ring-2 focus:ring-brand-600" />
+        </div>
+      `;
+    }
+
+    function addParentChildRow() {
+      const container = document.getElementById('parent-children-container');
+      if (!container) return;
+      const idx = container.children.length + 1;
+      const row = document.createElement('div');
+      row.className = 'parent-child-row p-3 rounded-xl bg-white border border-sky-200 space-y-2';
+      row.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold text-sky-900">Siswa #${idx}</span>
+          ${idx > 1 ? `<button type="button" onclick="this.closest('.parent-child-row').remove()" class="text-[11px] font-bold text-red-600 hover:underline cursor-pointer">Hapus</button>` : ''}
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+          <div class="sm:col-span-4">
+            <input type="text" placeholder="Ketik NISN siswa..." oninput="lookupStudentByNisn(this)" class="child-nisn-input w-full px-2.5 py-1.5 rounded-lg border border-sky-300 text-xs font-mono outline-none focus:ring-2 focus:ring-brand-600" />
+          </div>
+          <div class="sm:col-span-4">
+            <select class="child-student-select w-full px-2.5 py-1.5 rounded-lg border border-sky-300 bg-white text-xs outline-none" onchange="syncNisnFromSelect(this)">
+              <option value="">-- Pilih Siswa --</option>
+              ${state.students.map(s => `<option value="${s.nisn}">${s.nisn} - ${s.nama} (${s.kelas})</option>`).join('')}
+            </select>
+          </div>
+          <div class="sm:col-span-4">
+            <select class="child-relation-select w-full px-2.5 py-1.5 rounded-lg border border-sky-300 bg-white text-xs font-semibold outline-none">
+              <option value="orang tua kandung">orang tua kandung</option>
+              <option value="orang tua sambung">orang tua sambung</option>
+              <option value="wali">wali</option>
+            </select>
+          </div>
+        </div>
+      `;
+      container.appendChild(row);
+    }
+
+    function lookupStudentByNisn(inputEl) {
+      const nisnVal = inputEl.value.trim();
+      const row = inputEl.closest('.parent-child-row');
+      const selectEl = row.querySelector('.child-student-select');
+      const found = state.students.find(s => s.nisn === nisnVal);
+      selectEl.value = found ? found.nisn : '';
+    }
+
+    function syncNisnFromSelect(selectEl) {
+      const row = selectEl.closest('.parent-child-row');
+      const inputEl = row.querySelector('.child-nisn-input');
+      inputEl.value = selectEl.value || '';
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const role = document.getElementById('reg-role').value;
+      const nama = document.getElementById('reg-nama').value.trim();
+      const email = document.getElementById('reg-email').value.trim().toLowerCase();
+      const password = document.getElementById('reg-password').value;
+
+      if (state.users.some(u => u.email.toLowerCase() === email)) {
+        showToast('Email tersebut sudah terdaftar.', 'error');
+        return;
+      }
+
+      const newUser = {
+        id: 'usr-' + Date.now(),
+        role,
+        nama,
+        email,
+        password,
+        photoUrl: regPhotoDataUrl || '',
+        status: 'PENDING',
+        rejectionReason: '',
+        createdAt: new Date().toISOString()
+      };
+
+      if (role === 'ORANG TUA/WALI') {
+        const rows = [...document.querySelectorAll('.parent-child-row')];
+        const children = [];
+        for (const r of rows) {
+          const nisn = r.querySelector('.child-nisn-input').value.trim();
+          const selectedNisn = r.querySelector('.child-student-select').value.trim();
+          const relation = r.querySelector('.child-relation-select').value;
+          const targetNisn = selectedNisn || nisn;
+          const studentObj = state.students.find(s => s.nisn === targetNisn);
+          if (!studentObj) {
+            showToast(`NISN "${targetNisn || '-'}" tidak ditemukan di database siswa.`, 'error');
+            return;
+          }
+          children.push({
+            nisn: studentObj.nisn,
+            namaSiswa: studentObj.nama,
+            jk: studentObj.jk || 'L',
+            kelas: studentObj.kelas,
+            hubungan: relation
+          });
+        }
+        newUser.children = children;
+      } else if (role === 'GURU') {
+        const nip = document.getElementById('reg-nip').value.trim();
+        const pangkat = document.getElementById('reg-pangkat').value.trim();
+        if (!email.endsWith('@belajar.id')) {
+          showToast('Registrasi GURU wajib menggunakan email @belajar.id.', 'error');
+          return;
+        }
+        newUser.nip = nip;
+        newUser.pangkat = pangkat;
+      } else if (role === 'PENGAWAS') {
+        newUser.nip = document.getElementById('reg-nip').value.trim();
+      } else if (role === 'UNSUR DINAS PENDIDIKAN') {
+        newUser.nip = document.getElementById('reg-nip').value.trim();
+        newUser.jabatan = document.getElementById('reg-jabatan').value.trim();
+      }
+
+      state.users.push(newUser);
+      saveState();
+
+      regPhotoDataUrl = '';
+      document.getElementById('reg-photo-file').value = '';
+      document.getElementById('reg-photo-preview').src = '';
+      document.getElementById('reg-photo-preview').classList.add('hidden');
+      document.getElementById('reg-photo-placeholder').classList.remove('hidden');
+
+      showToast('Registrasi terkirim! Menunggu konfirmasi Admin Satuan Pendidikan.', 'success');
+      document.getElementById('register-form').reset();
+      setAuthMode('login');
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const password = document.getElementById('login-password').value;
+
+      const user = state.users.find(u => u.email.toLowerCase() === email && u.password === password);
+      if (!user) {
+        showToast('Email atau password tidak sesuai.', 'error');
+        return;
+      }
+      if (user.status !== 'APPROVED') {
+        const reasonText = user.status === 'REJECTED' && user.rejectionReason
+          ? ` Pendaftaran ditolak: ${user.rejectionReason}`
+          : ' Akun Anda masih menunggu konfirmasi Admin Satuan Pendidikan.';
+        showToast(reasonText.trim(), 'warning');
+        return;
+      }
+
+      syncSessionWithUser(user);
+      sendLoginLogToCloud(user);
+      enterApp();
+      showToast(`Selamat datang di ${APP_NAME}, ${user.nama}!`, 'success');
+    }
+
+    function syncSessionWithUser(user) {
+      state.session = {
+        id: user.id,
+        role: user.role,
+        nama: user.nama,
+        email: user.email,
+        photoUrl: user.photoUrl || '',
+        nip: user.nip || '',
+        jabatan: user.jabatan || '',
+        pangkat: user.pangkat || '',
+        children: user.children || []
+      };
+      saveState();
+    }
+
+    function logoutUser() {
+      state.session = null;
+      saveState();
+      document.getElementById('app-view').classList.add('hidden');
+      document.getElementById('auth-view').classList.remove('hidden');
+      setAuthMode('login');
+    }
+
+    // =====================================================================
+    // TAMPILAN APLIKASI & NAVIGASI
+    // =====================================================================
+    function enterApp() {
+      document.getElementById('auth-view').classList.add('hidden');
+      document.getElementById('app-view').classList.remove('hidden');
+
+      refreshHeaderUserDisplay();
+
+      const u = state.session;
+      const isAdmin = u.role === 'ADMIN_DEFAULT' || u.role === 'ADMIN_SATUAN_PENDIDIKAN';
+      document.getElementById('nav-btn-admin').classList.toggle('hidden', !isAdmin);
+
+      renderComposerHeader();
+      renderFeed();
+      renderTrending();
+      switchPage('komunitas');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function refreshHeaderUserDisplay() {
+      const u = state.session;
+      const roleLabel = formatRoleLabel(u);
+      document.getElementById('nav-user-info').textContent = `${u.nama} (${roleLabel})`;
+
+      const navAv = document.getElementById('nav-user-avatar');
+      if (u.photoUrl) {
+        navAv.src = u.photoUrl;
+        navAv.classList.remove('hidden');
+      } else {
+        navAv.src = '';
+        navAv.classList.add('hidden');
+      }
+    }
+
+    function formatRoleLabel(user) {
+      if (user.role === 'ADMIN_DEFAULT') return 'Admin Default';
+      if (user.role === 'ADMIN_SATUAN_PENDIDIKAN') return 'Admin Satuan Pendidikan';
+      if (user.role === 'ORANG TUA/WALI') {
+        const rels = (user.children || []).map(c => `${c.hubungan} dari ${c.namaSiswa}`).join(', ');
+        return rels ? `Orang Tua/Wali (${rels})` : 'Orang Tua/Wali';
+      }
+      if (user.role === 'UNSUR DINAS PENDIDIKAN' && user.jabatan) {
+        return `${user.jabatan} - Unsur Dinas Pendidikan`;
+      }
+      return user.role;
+    }
+
+    function switchPage(page) {
+      document.getElementById('page-komunitas').classList.toggle('hidden', page !== 'komunitas');
+      document.getElementById('page-admin').classList.toggle('hidden', page !== 'admin');
+      document.getElementById('page-profil').classList.toggle('hidden', page !== 'profil');
+
+      document.getElementById('nav-btn-komunitas').className = page === 'komunitas'
+        ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-brand-600 text-white transition cursor-pointer'
+        : 'px-3 py-1.5 rounded-xl text-xs font-bold text-sky-900 hover:bg-sky-200/70 transition cursor-pointer';
+
+      if (page === 'komunitas') {
+        document.getElementById('feed-section').classList.remove('hidden');
+        document.getElementById('media-section').classList.add('hidden');
+        renderFeed();
+        renderTrending();
+      } else if (page === 'admin') {
+        renderAdminPage();
+      } else if (page === 'profil') {
+        renderEditProfilePage();
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function switchMediaTab(mediaType) {
+      activeMediaType = mediaType;
+      document.getElementById('page-komunitas').classList.remove('hidden');
+      document.getElementById('page-admin').classList.add('hidden');
+      document.getElementById('page-profil').classList.add('hidden');
+      document.getElementById('feed-section').classList.add('hidden');
+      document.getElementById('media-section').classList.remove('hidden');
+
+      document.getElementById('media-section-title').textContent = mediaType;
+      const subtitles = {
+        'VIDEO': 'Menampilkan semua video yang diupload User/Anggota',
+        'PHOTO/GAMBAR': 'Menampilkan semua gambar yang diupload User/Anggota',
+        'DOKUMEN': 'Menampilkan semua dokumen yang diupload User/Anggota'
+      };
+      document.getElementById('media-section-subtitle').textContent = subtitles[mediaType] || '';
+
+      const items = state.posts.filter(p => p.attachment && p.attachment.type === mediaType);
+      const listEl = document.getElementById('media-items-list');
+
+      if (items.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-slate-500 py-6 text-center">Belum ada ${mediaType.toLowerCase()} yang diunggah.</p>`;
+      } else {
+        listEl.innerHTML = items.map(p => `
+          <div class="p-4 rounded-2xl border border-sky-200 bg-sky-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <p class="text-xs font-bold text-sky-950">${escapeHtml(p.attachment.title || p.attachment.fileName || mediaType)}</p>
+              <p class="text-[11px] text-slate-600">Diupload oleh <span class="font-semibold text-sky-900">${escapeHtml(p.authorName)}</span> (${escapeHtml(p.authorRole)})</p>
+              ${p.content ? `<p class="text-xs text-slate-700 mt-1">${escapeHtml(p.content)}</p>` : ''}
+            </div>
+            <button type="button" onclick="downloadPostAttachment('${p.id}')" class="px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shrink-0 transition cursor-pointer">
+              download
+            </button>
+          </div>
+        `).join('');
+      }
+      renderTrending();
+    }
+
+    // =====================================================================
+    // EDIT PROFIL USER / ANGGOTA
+    // =====================================================================
+    function renderEditProfilePage() {
+      const currentUser = state.users.find(u => u.id === state.session.id) || state.session;
+      editProfPhotoDataUrl = currentUser.photoUrl || '';
+
+      const img = document.getElementById('edit-prof-avatar-preview');
+      const ph = document.getElementById('edit-prof-avatar-placeholder');
+      if (editProfPhotoDataUrl) {
+        img.src = editProfPhotoDataUrl;
+        img.classList.remove('hidden');
+        ph.classList.add('hidden');
+      } else {
+        img.src = '';
+        img.classList.add('hidden');
+        ph.classList.remove('hidden');
+      }
+
+      document.getElementById('edit-prof-nama').value = currentUser.nama || '';
+      document.getElementById('edit-prof-email').value = currentUser.email || '';
+      document.getElementById('edit-prof-password').value = '';
+      document.getElementById('edit-prof-photo-file').value = '';
+
+      const extraWrap = document.getElementById('edit-prof-role-extra');
+      if (currentUser.role === 'GURU') {
+        extraWrap.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-sky-950 mb-1">NIP</label>
+              <input type="text" id="edit-role-nip" value="${escapeHtml(currentUser.nip || '')}" class="w-full px-3.5 py-2 rounded-xl border border-sky-300 text-xs font-mono outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-sky-950 mb-1">Pangkat/Gol. Ruang</label>
+              <input type="text" id="edit-role-pangkat" value="${escapeHtml(currentUser.pangkat || '')}" class="w-full px-3.5 py-2 rounded-xl border border-sky-300 text-xs outline-none" />
+            </div>
+          </div>
+        `;
+      } else if (currentUser.role === 'PENGAWAS') {
+        extraWrap.innerHTML = `
+          <div>
+            <label class="block text-xs font-bold text-sky-950 mb-1">NIP</label>
+            <input type="text" id="edit-role-nip" value="${escapeHtml(currentUser.nip || '')}" class="w-full px-3.5 py-2 rounded-xl border border-sky-300 text-xs font-mono outline-none" />
+          </div>
+        `;
+      } else if (currentUser.role === 'UNSUR DINAS PENDIDIKAN') {
+        extraWrap.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-sky-950 mb-1">NIP (jika ada)</label>
+              <input type="text" id="edit-role-nip" value="${escapeHtml(currentUser.nip || '')}" class="w-full px-3.5 py-2 rounded-xl border border-sky-300 text-xs font-mono outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-sky-950 mb-1">Jabatan</label>
+              <input type="text" id="edit-role-jabatan" value="${escapeHtml(currentUser.jabatan || '')}" class="w-full px-3.5 py-2 rounded-xl border border-sky-300 text-xs outline-none" />
+            </div>
+          </div>
+        `;
+      } else {
+        extraWrap.innerHTML = '';
+      }
+    }
+
+    function handleEditProfilePhotoChange(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (file.size > 1.5 * 1024 * 1024) {
+        showToast('Ukuran foto profil maksimal 1.5 MB.', 'warning');
+        e.target.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        editProfPhotoDataUrl = reader.result;
+        const img = document.getElementById('edit-prof-avatar-preview');
+        const ph = document.getElementById('edit-prof-avatar-placeholder');
+        img.src = editProfPhotoDataUrl;
+        img.classList.remove('hidden');
+        ph.classList.add('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearEditProfilePhoto() {
+      editProfPhotoDataUrl = '';
+      document.getElementById('edit-prof-photo-file').value = '';
+      const img = document.getElementById('edit-prof-avatar-preview');
+      const ph = document.getElementById('edit-prof-avatar-placeholder');
+      img.src = '';
+      img.classList.add('hidden');
+      ph.classList.remove('hidden');
+    }
+
+    function handleUpdateUserProfile(e) {
+      e.preventDefault();
+      const idx = state.users.findIndex(u => u.id === state.session.id);
+      if (idx === -1) return;
+
+      const user = state.users[idx];
+      const namaBaru = document.getElementById('edit-prof-nama').value.trim();
+      const passBaru = document.getElementById('edit-prof-password').value;
+
+      user.nama = namaBaru;
+      user.photoUrl = editProfPhotoDataUrl;
+      if (passBaru.trim()) {
+        user.password = passBaru;
+      }
+
+      if (user.role === 'GURU') {
+        user.nip = document.getElementById('edit-role-nip')?.value.trim() || '';
+        user.pangkat = document.getElementById('edit-role-pangkat')?.value.trim() || '';
+      } else if (user.role === 'PENGAWAS') {
+        user.nip = document.getElementById('edit-role-nip')?.value.trim() || '';
+      } else if (user.role === 'UNSUR DINAS PENDIDIKAN') {
+        user.nip = document.getElementById('edit-role-nip')?.value.trim() || '';
+        user.jabatan = document.getElementById('edit-role-jabatan')?.value.trim() || '';
+      }
+
+      state.users[idx] = user;
+      syncSessionWithUser(user);
+      refreshHeaderUserDisplay();
+      renderComposerHeader();
+      renderFeed();
+      showToast('Profil Anda berhasil diperbarui!', 'success');
+    }
+
+    // =====================================================================
+    // POSTING, KOMENTAR, SUKA & TRENDING + SUBMENU MEDIA
+    // =====================================================================
+    function renderComposerHeader() {
+      const u = state.session;
+      const el = document.getElementById('composer-author-header');
+      const avWrap = document.getElementById('composer-avatar-wrap');
+      const schoolUpper = (state.profile.namaSekolah || DEFAULT_PROFILE.namaSekolah).toUpperCase();
+
+      if (u.photoUrl) {
+        avWrap.innerHTML = `<img src="${u.photoUrl}" alt="${escapeHtml(u.nama)}" class="w-full h-full object-cover" />`;
+      } else {
+        avWrap.innerHTML = `<i data-lucide="user" class="w-5 h-5"></i>`;
+        if (window.lucide) lucide.createIcons();
+      }
+
+      if (u.role === 'ADMIN_SATUAN_PENDIDIKAN' || u.role === 'ADMIN_DEFAULT') {
+        el.innerHTML = `
+          <p class="font-display font-extrabold text-sm text-sky-950 uppercase">KOMUNITAS ${escapeHtml(schoolUpper)}</p>
+          <p class="text-xs font-semibold text-sky-800">(${escapeHtml(u.nama)})</p>
+        `;
+      } else {
+        el.innerHTML = `
+          <p class="font-display font-extrabold text-sm text-sky-950 uppercase">${escapeHtml(u.nama)}</p>
+          <p class="text-xs italic text-sky-800">(${escapeHtml(formatRoleLabel(u))})</p>
+        `;
+      }
+    }
+
+    function selectAttachmentType(type) {
+      draftAttachment.type = type;
+      document.getElementById('post-attachment-box').classList.remove('hidden');
+      document.getElementById('post-attachment-label').textContent = `Lampiran ${type}`;
+      const fileInput = document.getElementById('post-attachment-file');
+      if (type === 'PHOTO/GAMBAR') fileInput.accept = 'image/*';
+      else if (type === 'VIDEO') fileInput.accept = 'video/*';
+      else fileInput.accept = '.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv';
+    }
+
+    function clearPostAttachment() {
+      draftAttachment = { type: null, title: '', fileName: '', dataUrl: '' };
+      document.getElementById('post-attachment-box').classList.add('hidden');
+      document.getElementById('post-attachment-title').value = '';
+      document.getElementById('post-attachment-file').value = '';
+      document.getElementById('post-attachment-preview-name').textContent = '';
+    }
+
+    function handleAttachmentFileChange(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (file.size > 2.5 * 1024 * 1024) {
+        showToast('Ukuran berkas maksimal 2.5 MB untuk penyimpanan lokal.', 'warning');
+        e.target.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        draftAttachment.fileName = file.name;
+        draftAttachment.dataUrl = reader.result;
+        document.getElementById('post-attachment-preview-name').textContent = `Terpilih: ${file.name}`;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleCreatePost(e) {
+      e.preventDefault();
+      const content = document.getElementById('post-content').value.trim();
+      const titleInput = document.getElementById('post-attachment-title').value.trim();
+
+      if (!content && !draftAttachment.type) {
+        showToast('Tuliskan berita/status atau pilih lampiran terlebih dahulu.', 'warning');
+        return;
+      }
+
+      const u = state.session;
+      const newPost = {
+        id: 'post-' + Date.now(),
+        authorId: u.id,
+        authorName: u.nama,
+        authorRole: formatRoleLabel(u),
+        authorPhotoUrl: u.photoUrl || '',
+        isSchoolAdminPost: u.role === 'ADMIN_SATUAN_PENDIDIKAN' || u.role === 'ADMIN_DEFAULT',
+        content,
+        attachment: draftAttachment.type ? {
+          type: draftAttachment.type,
+          title: titleInput || draftAttachment.fileName || draftAttachment.type,
+          fileName: draftAttachment.fileName || 'berkas',
+          dataUrl: draftAttachment.dataUrl || ''
+        } : null,
+        likes: [],
+        comments: [],
+        trending: false,
+        createdAt: new Date().toISOString()
+      };
+
+      state.posts.unshift(newPost);
+      saveState();
+      document.getElementById('post-content').value = '';
+      clearPostAttachment();
+      renderFeed();
+      showToast('Postingan berhasil dipublikasikan!', 'success');
+    }
+
+    function toggleLikePost(postId) {
+      const post = state.posts.find(p => p.id === postId);
+      if (!post) return;
+      const uid = state.session.id;
+      if (post.likes.includes(uid)) {
+        post.likes = post.likes.filter(x => x !== uid);
+      } else {
+        post.likes.push(uid);
+      }
+      saveState();
+      renderFeed();
+    }
+
+    function addCommentPost(e, postId) {
+      e.preventDefault();
+      const input = document.getElementById(`comment-input-${postId}`);
+      const text = input.value.trim();
+      if (!text) return;
+      const post = state.posts.find(p => p.id === postId);
+      if (!post) return;
+
+      post.comments.push({
+        id: 'cmt-' + Date.now(),
+        authorName: state.session.nama,
+        authorRole: formatRoleLabel(state.session),
+        photoUrl: state.session.photoUrl || '',
+        text
+      });
+      saveState();
+      input.value = '';
+      renderFeed();
+    }
+
+    function toggleTrendingPost(postId) {
+      if (state.session.role !== 'ADMIN_DEFAULT') return;
+      const post = state.posts.find(p => p.id === postId);
+      if (!post) return;
+      post.trending = !post.trending;
+      saveState();
+      renderFeed();
+      renderTrending();
+      showToast(post.trending ? 'Ditambahkan ke TRENDING.' : 'Dihapus dari TRENDING.', 'info');
+    }
+
+    function downloadPostAttachment(postId) {
+      const post = state.posts.find(p => p.id === postId);
+      if (!post || !post.attachment) return;
+      const downloadHref = post.attachment.dataUrl || post.attachment.downloadUrl || post.attachment.driveUrl || '';
+      if (!downloadHref) {
+        showToast('Tidak ada berkas biner tersimpan pada postingan ini.', 'warning');
+        return;
+      }
+      const a = document.createElement('a');
+      a.href = downloadHref;
+      a.download = post.attachment.fileName || 'unduhan';
+      a.target = '_blank';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    function setTrendingSubmenu(type) {
+      activeTrendingSubmenu = type;
+      ['ALL', 'PHOTO/GAMBAR', 'VIDEO', 'DOKUMEN'].forEach(key => {
+        const btn = document.getElementById(`tr-sub-${key}`);
+        if (!btn) return;
+        btn.className = key === type
+          ? 'py-1.5 px-1.5 rounded-lg bg-brand-600 text-white shadow-xs transition cursor-pointer'
+          : 'py-1.5 px-1.5 rounded-lg text-sky-900 hover:bg-sky-200/70 transition cursor-pointer';
+      });
+      renderTrending();
+    }
+
+    function renderTrending() {
+      const wrap = document.getElementById('trending-list');
+      let trendingPosts = state.posts.filter(p => p.trending);
+
+      if (activeTrendingSubmenu !== 'ALL') {
+        trendingPosts = trendingPosts.filter(p => p.attachment && p.attachment.type === activeTrendingSubmenu);
+      }
+
+      if (trendingPosts.length === 0) {
+        const emptyMsg = activeTrendingSubmenu === 'ALL'
+          ? 'Disini tempat Admin Default menaruh Dokumen, Photo/Gambar dan atau Video yang diupload ke halaman KOMUNITAS.'
+          : `Belum ada item ${activeTrendingSubmenu.toLowerCase()} pada panel TRENDING.`;
+        wrap.innerHTML = `
+          <div class="p-4 rounded-xl bg-sky-50 border border-dashed border-sky-300 text-xs text-slate-600 leading-relaxed">
+            ${emptyMsg}
+          </div>
+        `;
+        return;
+      }
+
+      wrap.innerHTML = trendingPosts.map(p => {
+        const mediaSrc = p.attachment?.dataUrl || p.attachment?.driveUrl || '';
+        const hasDownload = Boolean(p.attachment?.dataUrl || p.attachment?.downloadUrl || p.attachment?.driveUrl);
+        return `
+        <div class="p-3.5 rounded-xl border border-sky-200 bg-sky-50/70 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-brand-700">${p.attachment ? escapeHtml(p.attachment.type) : 'INFO KOMUNITAS'}</span>
+            <span class="text-[10px] text-slate-600">${escapeHtml(p.authorName)}</span>
+          </div>
+          ${p.content ? `<p class="text-xs font-medium text-slate-800">${escapeHtml(p.content)}</p>` : ''}
+          ${p.attachment && p.attachment.type === 'PHOTO/GAMBAR' && mediaSrc ? `<img src="${mediaSrc}" class="rounded-lg max-h-36 w-full object-cover" />` : ''}
+          ${p.attachment && p.attachment.type === 'VIDEO' && mediaSrc ? `<video src="${mediaSrc}" controls class="rounded-lg max-h-36 w-full bg-black"></video>` : ''}
+          ${p.attachment ? `
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-[11px] text-slate-700 truncate">${escapeHtml(p.attachment.title)}</span>
+              ${hasDownload ? `<button type="button" onclick="downloadPostAttachment('${p.id}')" class="text-[11px] font-bold text-brand-700 hover:underline cursor-pointer">download</button>` : ''}
+            </div>
+          ` : ''}
+        </div>
+      `;
+      }).join('');
+    }
+
+    function renderFeed() {
+      const listEl = document.getElementById('feed-list');
+      const isAdminDefault = state.session?.role === 'ADMIN_DEFAULT';
+      const schoolUpper = (state.profile.namaSekolah || DEFAULT_PROFILE.namaSekolah).toUpperCase();
+
+      if (state.posts.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white/95 rounded-2xl border border-sky-300 p-6 text-center text-xs text-slate-600">
+            Belum ada berita atau status di ${APP_NAME}. Mulai tulis pembaruan pertama Anda di atas.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = state.posts.map(p => {
+        const authorObj = state.users.find(x => x.id === p.authorId);
+        const livePhoto = authorObj?.photoUrl || p.authorPhotoUrl || '';
+        const liveName = authorObj?.nama || p.authorName;
+
+        const liked = p.likes.includes(state.session.id);
+        let mediaHtml = '';
+        if (p.attachment) {
+          const mediaSrc = p.attachment.dataUrl || p.attachment.driveUrl || '';
+          const hasDownload = Boolean(p.attachment.dataUrl || p.attachment.downloadUrl || p.attachment.driveUrl);
+          if (p.attachment.type === 'PHOTO/GAMBAR' && mediaSrc) {
+            mediaHtml = `<div class="mt-2.5"><img src="${mediaSrc}" alt="${escapeHtml(p.attachment.title)}" class="max-h-72 rounded-xl border border-sky-200 object-cover" /></div>`;
+          } else if (p.attachment.type === 'VIDEO' && mediaSrc) {
+            mediaHtml = `<div class="mt-2.5"><video src="${mediaSrc}" controls class="max-h-72 rounded-xl border border-sky-200 w-full bg-black"></video></div>`;
+          } else {
+            mediaHtml = `
+              <div class="mt-2.5 p-3 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-sky-950 truncate">[${escapeHtml(p.attachment.type)}] ${escapeHtml(p.attachment.title)}</span>
+                ${hasDownload ? `<button type="button" onclick="downloadPostAttachment('${p.id}')" class="px-2.5 py-1 rounded-lg bg-brand-600 text-white text-[11px] font-bold cursor-pointer">download</button>` : ''}
+              </div>
+            `;
+          }
+        }
+
+        const headerTitle = p.isSchoolAdminPost
+          ? `<p class="font-display font-extrabold text-sm text-sky-950 uppercase">KOMUNITAS ${escapeHtml(schoolUpper)}</p><p class="text-xs font-semibold text-sky-800">(${escapeHtml(liveName)})</p>`
+          : `<p class="font-display font-extrabold text-sm text-sky-950 uppercase">${escapeHtml(liveName)}</p><p class="text-xs italic text-sky-800">(${escapeHtml(p.authorRole)})</p>`;
+
+        const avatarHtml = livePhoto
+          ? `<img src="${livePhoto}" alt="${escapeHtml(liveName)}" class="w-10 h-10 rounded-full object-cover border-2 border-brand-600 shrink-0" />`
+          : `<div class="w-10 h-10 rounded-full border-2 border-brand-600 bg-sky-50 text-brand-700 flex items-center justify-center shrink-0"><i data-lucide="user" class="w-5 h-5"></i></div>`;
+
+        return `
+          <article class="bg-white/95 rounded-2xl border border-sky-300 shadow-xs p-5 space-y-3">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-3">
+                ${avatarHtml}
+                <div>${headerTitle}</div>
+              </div>
+              ${isAdminDefault ? `
+                <button type="button" onclick="toggleTrendingPost('${p.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition cursor-pointer ${p.trending ? 'bg-brand-600 text-white border-brand-700' : 'bg-sky-100 text-sky-950 border-sky-300 hover:bg-sky-200'}">
+                  ${p.trending ? 'Di TRENDING' : '+ TRENDING'}
+                </button>
+              ` : ''}
+            </div>
+
+            <div class="p-3.5 rounded-2xl border border-sky-200 bg-sky-50/50 text-sm text-slate-800">
+              ${p.content ? `<p class="whitespace-pre-line">${escapeHtml(p.content)}</p>` : ''}
+              ${mediaHtml}
+            </div>
+
+            <div class="flex items-center gap-4 pt-1 text-xs font-bold text-sky-950">
+              <button type="button" onclick="toggleLikePost('${p.id}')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg hover:bg-sky-100 transition cursor-pointer ${liked ? 'text-brand-700' : ''}">
+                <i data-lucide="thumbs-up" class="w-4 h-4"></i>
+                <span>Suka (${p.likes.length})</span>
+              </button>
+              <span class="inline-flex items-center gap-1.5 text-sky-800">
+                <i data-lucide="corner-up-right" class="w-4 h-4"></i>
+                <span>Balas/Komentari (${p.comments.length})</span>
+              </span>
+            </div>
+
+            <!-- Komentar -->
+            <div class="pl-4 border-l-2 border-sky-300 space-y-2 pt-1">
+              ${p.comments.map(c => `
+                <div class="p-2.5 rounded-xl bg-sky-50 text-xs flex items-start gap-2">
+                  ${c.photoUrl ? `<img src="${c.photoUrl}" class="w-6 h-6 rounded-full object-cover shrink-0 mt-0.5" />` : ''}
+                  <div>
+                    <span class="font-bold text-sky-950">${escapeHtml(c.authorName)}</span>
+                    <span class="italic text-slate-500"> (${escapeHtml(c.authorRole)})</span>:
+                    <span class="text-slate-700">${escapeHtml(c.text)}</span>
+                  </div>
+                </div>
+              `).join('')}
+
+              <form onsubmit="addCommentPost(event, '${p.id}')" class="flex gap-2">
+                <input id="comment-input-${p.id}" type="text" placeholder="Tulis balasan/komentar..." class="flex-1 px-3 py-1.5 rounded-xl border border-sky-300 text-xs outline-none focus:ring-2 focus:ring-brand-600" />
+                <button type="submit" class="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold cursor-pointer">
+                  Kirim
+                </button>
+              </form>
+            </div>
+          </article>
+        `;
+      }).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =====================================================================
+    // HALAMAN ADMIN
+    // =====================================================================
+    function renderAdminPage() {
+      const u = state.session;
+      const isDefault = u.role === 'ADMIN_DEFAULT';
+
+      document.getElementById('admin-role-desc').textContent = isDefault
+        ? 'Login sebagai Admin Default: mengelola Server SIMAJA, menambahkan Admin Satuan Pendidikan dari GURU terdaftar, mengelola Data Siswa (Jenis Kelamin, Import/Export CSV), konfirmasi anggota (reset akun, ubah password, alasan ditolak), profil satuan pendidikan, dan konten TRENDING.'
+        : 'Login sebagai Admin Satuan Pendidikan: mengelola konfirmasi penerimaan anggota dan Profil Satuan Pendidikan (tidak dapat menambahkan Admin Satuan Pendidikan lainnya).';
+
+      document.getElementById('admin-default-panels').classList.toggle('hidden', !isDefault);
+
+      if (isDefault) {
+        renderServerPanel();
+        populateGuruSelectForAdmin();
+        renderSchoolAdminsList();
+        renderAdminStudentsTable();
+      }
+      renderRegistrationsList();
+      fillSchoolProfileForm();
+    }
+
+    function populateGuruSelectForAdmin() {
+      const selectEl = document.getElementById('select-guru-admin');
+      if (!selectEl) return;
+
+      const registeredGurus = state.users.filter(x => x.role === 'GURU');
+      if (registeredGurus.length === 0) {
+        selectEl.innerHTML = `<option value="">-- Belum ada GURU yang registrasi --</option>`;
+        return;
+      }
+
+      selectEl.innerHTML = `
+        <option value="">-- Pilih Guru Terdaftar --</option>
+        ${registeredGurus.map(g => `
+          <option value="${escapeHtml(g.id)}">${escapeHtml(g.nama)} (${escapeHtml(g.email)}) - ${escapeHtml(g.status)}</option>
+        `).join('')}
+      `;
+    }
+
+    function handlePromoteGuruToAdmin(e) {
+      e.preventDefault();
+      if (state.session.role !== 'ADMIN_DEFAULT') return;
+
+      const guruId = document.getElementById('select-guru-admin').value;
+      if (!guruId) {
+        showToast('Silakan pilih GURU yang telah registrasi.', 'warning');
+        return;
+      }
+
+      const idx = state.users.findIndex(x => x.id === guruId && x.role === 'GURU');
+      if (idx === -1) {
+        showToast('Data GURU tidak ditemukan.', 'error');
+        return;
+      }
+
+      state.users[idx].role = 'ADMIN_SATUAN_PENDIDIKAN';
+      state.users[idx].status = 'APPROVED';
+      state.users[idx].rejectionReason = '';
+      saveState();
+
+      populateGuruSelectForAdmin();
+      renderSchoolAdminsList();
+      renderRegistrationsList();
+      renderServerPanel();
+      showToast(`${state.users[idx].nama} ditetapkan sebagai Admin Satuan Pendidikan.`, 'success');
+    }
+
+    function renderSchoolAdminsList() {
+      const wrap = document.getElementById('school-admins-list');
+      const admins = state.users.filter(x => x.role === 'ADMIN_SATUAN_PENDIDIKAN');
+      if (admins.length === 0) {
+        wrap.innerHTML = '<p class="text-slate-400">Belum ada Admin Satuan Pendidikan.</p>';
+        return;
+      }
+      wrap.innerHTML = admins.map(a => `
+        <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            ${a.photoUrl ? `<img src="${a.photoUrl}" class="w-8 h-8 rounded-full object-cover" />` : ''}
+            <div>
+              <p class="font-bold text-sky-950">${escapeHtml(a.nama)}</p>
+              <p class="font-mono text-[11px] text-slate-600">${escapeHtml(a.email)}</p>
+            </div>
+          </div>
+          <button type="button" onclick="demoteAdminToGuru('${a.id}')" class="text-xs font-bold text-brand-700 hover:underline cursor-pointer">Kembalikan ke Guru</button>
+        </div>
+      `).join('');
+    }
+
+    function demoteAdminToGuru(id) {
+      const idx = state.users.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      state.users[idx].role = 'GURU';
+      saveState();
+      populateGuruSelectForAdmin();
+      renderSchoolAdminsList();
+      renderRegistrationsList();
+      showToast('Peran dikembalikan menjadi GURU.', 'info');
+    }
+
+    function handleSaveStudent(e) {
+      e.preventDefault();
+      const originalNisn = document.getElementById('edit-student-original-nisn').value.trim();
+      const nisn = document.getElementById('student-nisn').value.trim();
+      const nama = document.getElementById('student-nama').value.trim();
+      const jk = normalizeJk(document.getElementById('student-jk').value);
+      const kelas = document.getElementById('student-kelas').value.trim();
+
+      if (!nisn || !nama) return;
+
+      if (originalNisn) {
+        const idx = state.students.findIndex(s => s.nisn === originalNisn);
+        if (idx !== -1) state.students[idx] = { nisn, nama, jk, kelas };
+      } else {
+        if (state.students.some(s => s.nisn === nisn)) {
+          showToast('NISN siswa sudah ada.', 'error');
+          return;
+        }
+        state.students.push({ nisn, nama, jk, kelas });
+      }
+
+      saveState();
+      resetStudentForm();
+      renderAdminStudentsTable();
+      renderServerPanel();
+      showToast('Data siswa tersimpan.', 'success');
+    }
+
+    function editStudentRow(nisn) {
+      const s = state.students.find(x => x.nisn === nisn);
+      if (!s) return;
+      document.getElementById('edit-student-original-nisn').value = s.nisn;
+      document.getElementById('student-nisn').value = s.nisn;
+      document.getElementById('student-nama').value = s.nama;
+      document.getElementById('student-jk').value = normalizeJk(s.jk);
+      document.getElementById('student-kelas').value = s.kelas;
+    }
+
+    function deleteStudentRow(nisn) {
+      state.students = state.students.filter(x => x.nisn !== nisn);
+      saveState();
+      renderAdminStudentsTable();
+      renderServerPanel();
+      showToast('Data siswa dihapus.', 'info');
+    }
+
+    function resetStudentForm() {
+      document.getElementById('edit-student-original-nisn').value = '';
+      document.getElementById('student-nisn').value = '';
+      document.getElementById('student-nama').value = '';
+      document.getElementById('student-jk').value = 'L';
+      document.getElementById('student-kelas').value = '';
+    }
+
+    function renderAdminStudentsTable() {
+      const tbody = document.getElementById('admin-students-tbody');
+      tbody.innerHTML = state.students.map(s => `
+        <tr class="hover:bg-sky-50">
+          <td class="py-2 px-3 font-mono">${escapeHtml(s.nisn)}</td>
+          <td class="py-2 px-3 font-semibold text-sky-950">${escapeHtml(s.nama)}</td>
+          <td class="py-2 px-3 font-bold text-brand-700">${escapeHtml(normalizeJk(s.jk))}</td>
+          <td class="py-2 px-3 text-slate-600">${escapeHtml(s.kelas)}</td>
+          <td class="py-2 px-3 text-right space-x-2">
+            <button type="button" onclick="editStudentRow('${escapeHtml(s.nisn)}')" class="text-brand-700 font-bold hover:underline cursor-pointer">Edit</button>
+            <button type="button" onclick="deleteStudentRow('${escapeHtml(s.nisn)}')" class="text-red-600 font-bold hover:underline cursor-pointer">Hapus</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function exportStudentsCsv() {
+      const header = ['NISN', 'Nama Siswa', 'Jenis Kelamin', 'Kelas'];
+      const rows = state.students.map(s => [
+        `"${String(s.nisn || '').replace(/"/g, '""')}"`,
+        `"${String(s.nama || '').replace(/"/g, '""')}"`,
+        `"${normalizeJk(s.jk)}"`,
+        `"${String(s.kelas || '').replace(/"/g, '""')}"`
+      ].join(','));
+      const csvContent = [header.join(','), ...rows].join('\r\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'data-siswa-simaja.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('File CSV data siswa berhasil diekspor.', 'success');
+    }
+
+    function importStudentsCsv(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const lines = String(reader.result).split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        let added = 0;
+        lines.forEach((line, idx) => {
+          const cols = line.split(/[;,]/).map(c => c.trim().replace(/^"|"$/g, ''));
+          if (idx === 0 && cols[0].toLowerCase().includes('nisn')) return;
+          if (cols.length >= 2 && cols[0] && cols[1]) {
+            const nisn = cols[0];
+            const nama = cols[1];
+            let jk = 'L';
+            let kelas = 'Kelas 1';
+
+            if (cols.length >= 4) {
+              jk = normalizeJk(cols[2]);
+              kelas = cols[3] || 'Kelas 1';
+            } else if (cols.length === 3) {
+              const c2Upper = cols[2].toUpperCase();
+              if (['L', 'P', 'LAKI-LAKI', 'PEREMPUAN'].includes(c2Upper)) {
+                jk = normalizeJk(cols[2]);
+              } else {
+                kelas = cols[2] || 'Kelas 1';
+              }
+            }
+
+            const existingIdx = state.students.findIndex(s => s.nisn === nisn);
+            if (existingIdx !== -1) state.students[existingIdx] = { nisn, nama, jk, kelas };
+            else state.students.push({ nisn, nama, jk, kelas });
+            added++;
+          }
+        });
+        saveState();
+        renderAdminStudentsTable();
+        renderServerPanel();
+        showToast(`${added} data siswa berhasil diimpor.`, 'success');
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function renderRegistrationsList() {
+      const wrap = document.getElementById('registrations-list');
+      const isDefaultAdmin = state.session?.role === 'ADMIN_DEFAULT';
+      const members = state.users.filter(x => x.role !== 'ADMIN_DEFAULT' && x.role !== 'ADMIN_SATUAN_PENDIDIKAN');
+
+      if (members.length === 0) {
+        wrap.innerHTML = '<p class="text-xs text-slate-600">Belum ada pendaftar dari form registrasi.</p>';
+        return;
+      }
+
+      wrap.innerHTML = members.map(m => {
+        const badgeClass = m.status === 'APPROVED'
+          ? 'bg-emerald-100 text-emerald-800'
+          : (m.status === 'REJECTED' ? 'bg-red-100 text-red-800' : 'bg-sky-100 text-sky-900');
+
+        const detailLines = [];
+        if (m.nip) detailLines.push(`NIP: ${m.nip}`);
+        if (m.pangkat) detailLines.push(`Pangkat/Gol: ${m.pangkat}`);
+        if (m.jabatan) detailLines.push(`Jabatan: ${m.jabatan}`);
+        if (Array.isArray(m.children) && m.children.length > 0) {
+          detailLines.push(`Siswa: ${m.children.map(c => `${c.namaSiswa} (${c.nisn}) - ${c.hubungan}`).join('; ')}`);
+        }
+
+        const showApprovedActions = isDefaultAdmin && m.status === 'APPROVED';
+        const showRejectReasonBox = isDefaultAdmin && m.status === 'REJECTED';
+
+        return `
+          <div class="p-3.5 rounded-2xl border border-sky-200 bg-sky-50/60 space-y-2.5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-start gap-3 text-xs">
+                ${m.photoUrl ? `<img src="${m.photoUrl}" class="w-10 h-10 rounded-full object-cover shrink-0 border border-sky-300" />` : ''}
+                <div class="space-y-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-bold text-sky-950">${escapeHtml(m.nama)}</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-200 text-sky-950">${escapeHtml(m.role)}</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeClass}">${escapeHtml(m.status)}</span>
+                  </div>
+                  <p class="font-mono text-[11px] text-slate-600">${escapeHtml(m.email)}</p>
+                  ${detailLines.length ? `<p class="text-[11px] text-slate-600">${escapeHtml(detailLines.join(' | '))}</p>` : ''}
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button type="button" onclick="setRegistrationStatus('${m.id}', 'APPROVED')" class="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold cursor-pointer">
+                  Terima
+                </button>
+                <button type="button" onclick="openRejectReasonInput('${m.id}')" class="px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold cursor-pointer">
+                  Tolak
+                </button>
+              </div>
+            </div>
+
+            ${showApprovedActions ? `
+              <div class="pt-2 border-t border-sky-200 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold text-sky-900">Akun telah dikonfirmasi:</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="resetMemberAccount('${m.id}')" class="px-2.5 py-1 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-950 border border-sky-300 text-[11px] font-bold cursor-pointer">
+                    Reset Akun
+                  </button>
+                  <button type="button" onclick="openChangePasswordModal('${m.id}')" class="px-2.5 py-1 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-[11px] font-bold cursor-pointer">
+                    Ubah Password
+                  </button>
+                </div>
+              </div>
+            ` : ''}
+
+            ${showRejectReasonBox ? `
+              <div class="pt-2 border-t border-red-200 space-y-1.5">
+                <label for="reject-reason-${m.id}" class="block text-[11px] font-bold text-red-700">Alasan Ditolak</label>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input id="reject-reason-${m.id}" type="text" value="${escapeHtml(m.rejectionReason || '')}" placeholder="Tuliskan alasan pendaftaran ditolak..." class="flex-1 px-3 py-1.5 rounded-xl border border-red-300 bg-white text-xs outline-none focus:ring-2 focus:ring-red-500" />
+                  <button type="button" onclick="saveRejectionReason('${m.id}')" class="px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold cursor-pointer">
+                    Simpan Alasan
+                  </button>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openRejectReasonInput(userId) {
+      const target = state.users.find(x => x.id === userId);
+      if (!target) return;
+      target.status = 'REJECTED';
+      saveState();
+      populateGuruSelectForAdmin();
+      renderRegistrationsList();
+      setTimeout(() => {
+        const el = document.getElementById(`reject-reason-${userId}`);
+        if (el) el.focus();
+      }, 40);
+    }
+
+    function saveRejectionReason(userId) {
+      const target = state.users.find(x => x.id === userId);
+      if (!target) return;
+      const reasonEl = document.getElementById(`reject-reason-${userId}`);
+      const reason = reasonEl ? reasonEl.value.trim() : '';
+      if (!reason) {
+        showToast('Silakan isi alasan ditolak terlebih dahulu.', 'warning');
+        if (reasonEl) reasonEl.focus();
+        return;
+      }
+      target.status = 'REJECTED';
+      target.rejectionReason = reason;
+      saveState();
+      renderRegistrationsList();
+      showToast(`Pendaftaran ${target.nama} ditolak dengan alasan tersimpan.`, 'info');
+    }
+
+    function resetMemberAccount(userId) {
+      const target = state.users.find(x => x.id === userId);
+      if (!target) return;
+      target.status = 'PENDING';
+      target.rejectionReason = '';
+      saveState();
+      populateGuruSelectForAdmin();
+      renderRegistrationsList();
+      showToast(`Akun ${target.nama} direset ke status PENDING.`, 'info');
+    }
+
+    function openChangePasswordModal(userId) {
+      const target = state.users.find(x => x.id === userId);
+      if (!target) return;
+      document.getElementById('modal-cp-user-id').value = target.id;
+      document.getElementById('modal-cp-member-name').textContent = `Anggota: ${target.nama} (${target.email})`;
+      document.getElementById('modal-cp-new-password').value = '';
+      document.getElementById('modal-change-password').classList.remove('hidden');
+    }
+
+    function closeChangePasswordModal() {
+      document.getElementById('modal-change-password').classList.add('hidden');
+      document.getElementById('modal-cp-user-id').value = '';
+      document.getElementById('modal-cp-new-password').value = '';
+    }
+
+    function handleAdminChangeMemberPassword(e) {
+      e.preventDefault();
+      if (state.session?.role !== 'ADMIN_DEFAULT') return;
+      const userId = document.getElementById('modal-cp-user-id').value;
+      const newPass = document.getElementById('modal-cp-new-password').value;
+      const target = state.users.find(x => x.id === userId);
+      if (!target) return;
+      target.password = newPass;
+      saveState();
+      closeChangePasswordModal();
+      showToast(`Password untuk ${target.nama} berhasil diubah.`, 'success');
+    }
+
+    function setRegistrationStatus(userId, status) {
+      const target = state.users.find(x => x.id === userId);
+      if (!target) return;
+      target.status = status;
+      if (status === 'APPROVED') {
+        target.rejectionReason = '';
+      }
+      saveState();
+      populateGuruSelectForAdmin();
+      renderRegistrationsList();
+      showToast(`Status akun ${target.nama} diubah menjadi ${status}.`, 'success');
+    }
+
+    function fillSchoolProfileForm() {
+      document.getElementById('prof-nama-sekolah').value = state.profile.namaSekolah || '';
+      document.getElementById('prof-npsn').value = state.profile.npsn || '';
+      document.getElementById('prof-alamat').value = state.profile.alamat || '';
+      document.getElementById('prof-kepsek').value = state.profile.kepsek || '';
+    }
+
+    function handleSaveSchoolProfile(e) {
+      e.preventDefault();
+      state.profile = {
+        namaSekolah: document.getElementById('prof-nama-sekolah').value.trim() || DEFAULT_PROFILE.namaSekolah,
+        npsn: document.getElementById('prof-npsn').value.trim(),
+        alamat: document.getElementById('prof-alamat').value.trim(),
+        kepsek: document.getElementById('prof-kepsek').value.trim()
+      };
+      saveState();
+      renderComposerHeader();
+      showToast('Profil Satuan Pendidikan berhasil diperbarui.', 'success');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyBrandAssets();
+      loadState();
+      if (state.session) {
+        enterApp();
+      } else {
+        setAuthMode('login');
+      }
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
